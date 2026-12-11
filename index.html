@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《濁沙》Mixed Sand — 每日畢製進度視覺化追蹤儀表板</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js for Radar & Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC & Noto Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            serif: ['Noto Serif TC', 'serif'],
+          },
+          colors: {
+            obsidian: '#0F1115',
+            surface: '#181B22',
+            surfaceLight: '#212530',
+            sandWhite: '#F3F4F6',
+            terracotta: '#D9534F',
+            terracottaGlow: '#E06C53',
+            amberSand: '#E5A93C',
+            spiritTeal: '#4EA89E',
+            cultPurple: '#8B6BB7',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0F1115;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F1115;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C313E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D9534F;
+    }
+
+    /* 背景同心圓漩渦軌道動畫 */
+    @keyframes spinSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes spinReverseSlow {
+      from { transform: translate(-50%, -50%) rotate(360deg); }
+      to { transform: translate(-50%, -50%) rotate(0deg); }
+    }
+    .vortex-ring-1 {
+      animation: spinSlow 90s linear infinite;
+    }
+    .vortex-ring-2 {
+      animation: spinReverseSlow 120s linear infinite;
+    }
+    .vortex-ring-3 {
+      animation: spinSlow 160s linear infinite;
+    }
+
+    /* 毛玻璃面板 */
+    .glass-card {
+      background: rgba(24, 27, 34, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 244, 246, 0.08);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    /* 範圍滑桿美化 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #2A2F3D;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      background-color: #E06C53;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      border: 2px solid #F3F4F6;
+      box-shadow: 0 0 10px rgba(224, 108, 83, 0.6);
+    }
+
+    /* 熱力圖格子動態效果 */
+    .heat-cell {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .heat-cell:hover {
+      transform: scale(1.28);
+      z-index: 20;
+      border-color: #F3F4F6 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-terracotta selection:text-white">
+
+  <!-- 背景動態沙粒畫布 -->
+  <canvas id="sandCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-45"></canvas>
+
+  <!-- 背景《濁沙》同心圓精神漩渦軌道裝飾 -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-center opacity-25">
+    <svg class="w-[1100px] h-[1100px] max-w-none" viewBox="0 0 1000 1000" fill="none">
+      <circle cx="500" cy="500" r="180" stroke="url(#vortexGrad1)" stroke-width="0.8" stroke-dasharray="12 8" class="origin-center vortex-ring-1" style="transform-origin: 500px 500px;" />
+      <circle cx="500" cy="500" r="280" stroke="url(#vortexGrad2)" stroke-width="0.7" stroke-dasharray="4 10" class="origin-center vortex-ring-2" style="transform-origin: 500px 500px;" />
+      <circle cx="500" cy="500" r="390" stroke="url(#vortexGrad1)" stroke-width="0.6" stroke-dasharray="24 14" class="origin-center vortex-ring-3" style="transform-origin: 500px 500px;" />
+      <circle cx="500" cy="500" r="480" stroke="rgba(243,244,246,0.08)" stroke-width="0.5" />
+      <defs>
+        <linearGradient id="vortexGrad1" x1="0" y1="0" x2="1000" y2="1000" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F3F4F6" stop-opacity="0.4" />
+          <stop offset="50%" stop-color="#D9534F" stop-opacity="0.5" />
+          <stop offset="100%" stop-color="#E5A93C" stop-opacity="0.2" />
+        </linearGradient>
+        <linearGradient id="vortexGrad2" x1="1000" y1="0" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#E06C53" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#F3F4F6" stop-opacity="0.1" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Toast 通知氣泡 -->
+  <div id="toastContainer" class="fixed bottom-24 sm:bottom-8 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 glass-card border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- 品牌與標題識別 -->
+      <div class="flex items-center gap-3.5">
+        <!-- 漩渦沙漏 SVG 圖騰 -->
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#232733] to-[#12141A] border border-white/15 flex items-center justify-center relative shadow-inner group">
+          <svg class="w-6 h-6 text-sandWhite group-hover:rotate-180 transition-transform duration-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10" stroke-linecap="round"/>
+            <path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.21 0 4.15-1.2 5.19-2.98" stroke="#E06C53" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2" fill="#E5A93C" stroke="none"/>
+          </svg>
+          <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-terracotta animate-ping"></span>
+          <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-sandWhite">《濁沙》</h1>
+            <span class="text-xs font-medium tracking-widest uppercase px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-amberSand">Mixed Sand · DAKU-SA</span>
+            <span class="hidden md:inline-block text-xs text-gray-400">銳柔工作室 ｜ 陳瑋涵</span>
+          </div>
+          <p class="text-xs text-gray-400 mt-0.5">
+            指導老師：陳志隆 ｜ 時程：115.9 – 117.3（目標：漫畫 3 話 ＋ 設定集 30 頁）
+          </p>
+        </div>
+      </div>
+
+      <!-- 右側操作工具列 -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button onclick="exportWeeklyMarkdown()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm text-gray-200 flex items-center gap-1.5 transition" title="產生可直接貼給指導老師或簡報的進度週報">
+          <svg class="w-4 h-4 text-amberSand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span class="hidden sm:inline">匯出週報</span>
+        </button>
+
+        <div class="relative" id="dataMenuWrapper">
+          <button onclick="toggleDataMenu()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm text-gray-200 flex items-center gap-1.5 transition" title="備份與還原資料">
+            <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span class="hidden md:inline">資料管理</span>
+          </button>
+          <!-- 下拉選單 -->
+          <div id="dataMenu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl glass-card border border-white/15 py-1.5 z-40 shadow-2xl">
+            <button onclick="exportJSON(); toggleDataMenu();" class="w-full text-left px-4 py-2 text-xs text-gray-200 hover:bg-white/10 flex items-center gap-2">
+              <span>📥</span> 匯出 JSON 備份檔
+            </button>
+            <label class="w-full text-left px-4 py-2 text-xs text-gray-200 hover:bg-white/10 flex items-center gap-2 cursor-pointer">
+              <span>📤</span> 匯入 JSON 還原
+              <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importJSON(event)" />
+            </label>
+            <div class="my-1 border-t border-white/10"></div>
+            <button onclick="openResetModal(); toggleDataMenu();" class="w-full text-left px-4 py-2 text-xs text-terracotta hover:bg-terracotta/10 flex items-center gap-2">
+              <span>↺</span> 重設為《濁沙》初始範例
+            </button>
+          </div>
+        </div>
+
+        <button onclick="openEntryDrawer()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-terracotta to-terracottaGlow hover:brightness-110 text-white font-medium text-xs sm:text-sm shadow-lg shadow-terracotta/25 flex items-center gap-1.5 transition transform active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
+          <span>紀錄今日進度</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 pb-24">
+
+    <!-- 第一區：核心 KPI 數據總覽卡片 (4格) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- 卡片 1：整體畢製完成度 & 流沙沙漏 -->
+      <div class="glass-card rounded-2xl p-5 flex items-center justify-between relative overflow-hidden">
+        <div class="z-10">
+          <p class="text-xs font-medium text-gray-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span> 畢製總體進度
+          </p>
+          <div class="flex items-baseline gap-2 mt-1.5">
+            <span id="overallPercentText" class="text-3xl font-bold tracking-tight text-sandWhite">0%</span>
+            <span id="overallStatusTag" class="text-xs px-2 py-0.5 rounded-full bg-terracotta/20 text-terracottaGlow border border-terracotta/30">沙粒凝聚中</span>
+          </div>
+          <p class="text-xs text-gray-400 mt-2">五大模組加權平均進度</p>
+        </div>
+        <!-- 動態流沙沙漏 SVG -->
+        <div class="w-16 h-20 flex-shrink-0 flex items-center justify-center relative">
+          <svg viewBox="0 0 64 80" class="w-full h-full">
+            <!-- 沙漏外框 -->
+            <path d="M14 8 H50 L36 38 L50 72 H14 L28 38 Z" fill="rgba(255,255,255,0.03)" stroke="rgba(243,244,246,0.35)" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="10" y1="8" x2="54" y2="8" stroke="#F3F4F6" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="10" y1="72" x2="54" y2="72" stroke="#E06C53" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- 上半部純白沙（隨進度減少） -->
+            <clipPath id="topSandClip">
+              <polygon points="16,10 48,10 33,37 31,37" />
+            </clipPath>
+            <rect id="topSandRect" x="14" y="10" width="36" height="27" fill="#F3F4F6" opacity="0.85" clip-path="url(#topSandClip)"/>
+            <!-- 下半部染紅濁沙（隨進度增加） -->
+            <clipPath id="bottomSandClip">
+              <polygon points="31,41 33,41 48,70 16,70" />
+            </clipPath>
+            <rect id="bottomSandRect" x="14" y="55" width="36" height="15" fill="url(#sandFillGrad)" clip-path="url(#bottomSandClip)"/>
+            <!-- 中央流沙細線 -->
+            <line x1="32" y1="38" x2="32" y2="70" stroke="#E5A93C" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <defs>
+              <linearGradient id="sandFillGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E5A93C"/>
+                <stop offset="100%" stop-color="#D9534F"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 卡片 2：距離最終截稿倒數 (117.3 / 2028-03-31) -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-medium text-gray-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amberSand"></span> 距離 117.3 完稿目標
+          </p>
+          <span class="text-[11px] text-gray-400 bg-white/5 px-2 py-0.5 rounded-md">2028/03</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-1.5">
+          <span id="daysRemainingText" class="text-3xl font-bold text-amberSand">476</span>
+          <span class="text-sm text-gray-300">天</span>
+        </div>
+        <div class="mt-2.5">
+          <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+            <div id="timelineElapsedBar" class="h-full bg-gradient-to-r from-sandWhite to-amberSand rounded-full" style="width: 18%;"></div>
+          </div>
+          <p class="text-[11px] text-gray-400 mt-1 flex justify-between">
+            <span>115.9 開案</span>
+            <span id="elapsedPercentLabel">時程已過 18%</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 卡片 3：累計投入總時數與紀錄數 -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-medium text-gray-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-spiritTeal"></span> 累計專題投入時數
+          </p>
+          <span id="totalLogsCountBadge" class="text-[11px] text-spiritTeal bg-spiritTeal/15 px-2 py-0.5 rounded-md">0 筆足跡</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-1.5">
+          <span id="totalHoursText" class="text-3xl font-bold text-sandWhite">0</span>
+          <span class="text-sm text-gray-300">小時</span>
+        </div>
+        <p id="avgHoursSubtext" class="text-xs text-gray-400 mt-2">
+          平均每次創作投入 <span class="text-gray-200 font-medium">0</span> 小時
+        </p>
+      </div>
+
+      <!-- 卡片 4：連續創作天數 (Streak) 與今日狀態 -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-medium text-gray-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-terracottaGlow"></span> 創作足跡活躍度
+          </p>
+          <span id="todayLoggedBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-gray-400">今日尚未染色</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="activeDaysText" class="text-3xl font-bold text-terracottaGlow">0</span>
+          <span class="text-sm text-gray-300">個創作日</span>
+          <span id="streakBadge" class="ml-auto text-xs text-amberSand bg-amberSand/10 border border-amberSand/25 px-2 py-0.5 rounded-lg">🔥 連續 0 天</span>
+        </div>
+        <p class="text-xs text-gray-400 mt-2">
+          「每一筆刻畫，都讓純白之沙染上色彩」
+        </p>
+      </div>
+    </section>
+
+    <!-- 第二區：五大核心產出模組進度 & 能力分布雷達圖 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- 左側：五大畢製模組進度條與快速微調 (佔 7 欄) -->
+      <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-sandWhite flex items-center gap-2">
+              <span>五大核心產出模組</span>
+              <span class="text-xs font-normal text-gray-400">（點擊模組可篩選日誌或直接微調進度）</span>
+            </h2>
+          </div>
+          <button onclick="resetModuleFilter()" id="clearFilterBtn" class="hidden text-xs px-2.5 py-1 rounded-lg bg-terracotta/20 text-terracottaGlow hover:bg-terracotta/30 transition">
+            顯示全部模組 ✕
+          </button>
+        </div>
+
+        <div id="modulesContainer" class="space-y-3.5">
+          <!-- 由 JS 動態渲染五大模組卡片 -->
+        </div>
+      </div>
+
+      <!-- 右側：製作能量雷達圖 & 里程碑節點 (佔 5 欄) -->
+      <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-base sm:text-lg font-bold text-sandWhite">專題推進平衡雷達</h2>
+            <span class="text-xs text-gray-400">單人製作量能分佈</span>
+          </div>
+          <div class="relative h-56 sm:h-60 w-full flex items-center justify-center">
+            <canvas id="moduleRadarChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 關鍵里程碑進度條 -->
+        <div class="mt-4 pt-4 border-t border-white/10">
+          <div class="flex items-center justify-between text-xs text-gray-400 mb-2.5">
+            <span class="font-medium text-gray-200">關鍵審查與製作里程碑</span>
+            <span>115.9 → 117.3</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="p-2 rounded-xl bg-white/5 border border-emerald-500/30">
+              <div class="text-[11px] text-emerald-400 font-semibold">✓ 期中審查</div>
+              <div class="text-[10px] text-gray-400 mt-0.5">35P 簡報定案</div>
+            </div>
+            <div class="p-2 rounded-xl bg-white/5 border border-amberSand/40">
+              <div class="text-[11px] text-amberSand font-semibold">◉ 第 1 話完稿</div>
+              <div class="text-[10px] text-gray-400 mt-0.5">分鏡與線稿推進</div>
+            </div>
+            <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-[11px] text-gray-300 font-semibold">○ 設定集 30P</div>
+              <div class="text-[10px] text-gray-500 mt-0.5">雙世界與三大勢力</div>
+            </div>
+            <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-[11px] text-gray-300 font-semibold">○ 總審展覽</div>
+              <div class="text-[10px] text-gray-500 mt-0.5">三話＋實體周邊</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三區：GitHub 風格「流沙染色」創作足跡熱力圖 -->
+    <section class="glass-card rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-sandWhite flex items-center gap-2">
+            <span>「流沙染色」每日創作熱力圖</span>
+            <span class="text-xs font-normal text-gray-400 hidden sm:inline">點擊任一方格檢視當天具體製作內容</span>
+          </h2>
+          <p class="text-xs text-gray-400 mt-0.5">
+            空格為未觸碰的純白微光沙粒；投入時間越多，沙粒越染上琥珀金與赤陶鏽紅。
+          </p>
+        </div>
+
+        <!-- 熱力圖圖例與時間範圍切換 -->
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-1.5 text-xs text-gray-400">
+            <span>純白</span>
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#232732] border border-white/10 inline-block" title="0 小時"></span>
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#5C4938] inline-block" title="0.5 - 1.5 小時"></span>
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#B87D3B] inline-block" title="2 - 3.5 小時"></span>
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#D9534F] inline-block" title="4 - 5.5 小時"></span>
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#FF6B5B] shadow-[0_0_8px_rgba(255,107,91,0.6)] inline-block" title="6 小時以上爆肝衝刺"></span>
+            <span>濃濁</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 熱力圖網格容器（支援水平捲動） -->
+      <div class="overflow-x-auto pb-2">
+        <div id="heatmapWrapper" class="min-w-[740px]">
+          <!-- 月份標籤列 -->
+          <div id="heatmapMonthsRow" class="flex text-[11px] text-gray-400 mb-1.5 pl-8"></div>
+          <!-- 星期 + 方格矩陣 -->
+          <div class="flex gap-1.5">
+            <div class="flex flex-col justify-between text-[10px] text-gray-500 py-0.5 pr-1 select-none">
+              <span>一</span>
+              <span>三</span>
+              <span>五</span>
+              <span>日</span>
+            </div>
+            <div id="heatmapGrid" class="grid grid-flow-col grid-rows-7 gap-1.5 flex-1">
+              <!-- JS 動態生成 28 週（196 天）方格 -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 選取日期的即時預覽條 -->
+      <div id="selectedDayBanner" class="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+          <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-amberSand font-mono" id="selectedDateDisplay">全部日期</span>
+          <span id="selectedDaySummary" class="text-gray-300">目前顯示所有創作日誌，點擊上方熱力圖方格可查看特定日期的進度細節。</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="clearDateFilterBtn" onclick="clearDateFilter()" class="hidden text-xs px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-gray-200 transition">
+            檢視全部日期
+          </button>
+          <button onclick="openEntryDrawerForSelectedDate()" class="text-xs px-3 py-1.5 rounded-lg bg-terracotta/20 hover:bg-terracotta/30 text-terracottaGlow border border-terracotta/30 transition">
+            + 補記此日進度
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四區：每日創作足跡時間軸 (Timeline) -->
+    <section class="glass-card rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-sandWhite flex items-center gap-2">
+            <span>每日製作足跡時間軸</span>
+            <span id="filteredLogCount" class="text-xs font-medium px-2 py-0.5 rounded-full bg-white/10 text-gray-300">0</span>
+          </h2>
+          <p class="text-xs text-gray-400 mt-0.5">清楚記錄每天推進了哪個設定、畫了幾頁分鏡或修改了哪些細節</p>
+        </div>
+
+        <!-- 搜尋與篩選控制列 -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative flex-1 sm:flex-initial">
+            <input type="text" id="searchInput" oninput="renderTimeline()" placeholder="搜尋角色、漩渦、分鏡、筆記..." class="w-full sm:w-56 pl-9 pr-3 py-2 rounded-xl bg-[#12141A] border border-white/10 text-xs text-sandWhite placeholder-gray-500 focus:outline-none focus:border-terracotta transition" />
+            <svg class="w-4 h-4 text-gray-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+
+          <select id="moduleFilterSelect" onchange="handleModuleSelectChange(this.value)" class="px-3 py-2 rounded-xl bg-[#12141A] border border-white/10 text-xs text-gray-200 focus:outline-none focus:border-terracotta">
+            <option value="all">全部五大模組</option>
+            <option value="comic">漫畫正篇（目標 3 話）</option>
+            <option value="artbook">世界觀設定集（目標 30 頁）</option>
+            <option value="character">角色與怪物設計</option>
+            <option value="visual">視覺與標準字設計</option>
+            <option value="script">劇本與分鏡腳本</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 時間軸列表容器 -->
+      <div id="timelineContainer" class="relative pl-6 sm:pl-8 border-l-2 border-white/10 space-y-5">
+        <!-- 由 JS 動態渲染每一天的進度卡片 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 手機版右下角懸浮新增按鈕 -->
+  <button onclick="openEntryDrawer()" class="sm:hidden fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-gradient-to-r from-terracotta to-terracottaGlow text-white shadow-2xl shadow-terracotta/50 flex items-center justify-center active:scale-90 transition" aria-label="新增今日進度">
+    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 4v16m8-8H4"/></svg>
+  </button>
+
+  <!-- 側邊抽屜：新增 / 編輯每日畢製進度表單 -->
+  <div id="drawerBackdrop" onclick="closeEntryDrawer()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden transition-opacity"></div>
+  <aside id="entryDrawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-[#14171E] border-l border-white/15 z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl">
+    <!-- 抽屜標題列 -->
+    <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#181B22]">
+      <div>
+        <h3 id="drawerTitle" class="text-lg font-bold text-sandWhite flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+          <span>紀錄今日畢製進度</span>
+        </h3>
+        <p class="text-xs text-gray-400 mt-0.5">將今天的努力刻入《濁沙》的創作軌跡中</p>
+      </div>
+      <button onclick="closeEntryDrawer()" class="p-2 rounded-xl hover:bg-white/10 text-gray-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- 抽屜表單內容（可捲動） -->
+    <form id="progressForm" onsubmit="handleFormSubmit(event)" class="flex-1 overflow-y-auto p-6 space-y-5">
+      <input type="hidden" id="entryId" value="" />
+
+      <!-- 日期與投入時數 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">製作日期 *</label>
+          <input type="date" id="entryDate" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1115] border border-white/15 text-sm text-sandWhite focus:outline-none focus:border-terracotta" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">投入時間（小時） *</label>
+          <div class="flex items-center gap-2">
+            <input type="number" id="entryHours" step="0.5" min="0.5" max="24" value="2.5" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1115] border border-white/15 text-sm text-sandWhite focus:outline-none focus:border-terracotta" />
+            <div class="flex gap-1">
+              <button type="button" onclick="setQuickHours(1)" class="px-2 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-gray-300">1h</button>
+              <button type="button" onclick="setQuickHours(3)" class="px-2 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-gray-300">3h</button>
+              <button type="button" onclick="setQuickHours(5)" class="px-2 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-gray-300">5h</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 所屬畢製模組 -->
+      <div>
+        <label class="block text-xs font-medium text-gray-300 mb-1.5">所屬畢製核心模組 *</label>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="moduleRadioGroup">
+          <!-- JS 動態生成模組按鈕 -->
+        </div>
+        <input type="hidden" id="entryModule" value="comic" />
+      </div>
+
+      <!-- 進度增量與量化產出 -->
+      <div class="p-4 rounded-xl bg-[#0F1115] border border-white/10 space-y-3">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-medium text-gray-300">同時推進該模組進度（選填）</label>
+          <span id="progressDeltaPreview" class="text-xs font-semibold text-amberSand">+2%</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <input type="range" id="entryProgressDelta" min="0" max="20" step="1" value="2" oninput="document.getElementById('progressDeltaPreview').textContent = '+' + this.value + '%'" class="flex-1" />
+          <input type="text" id="entryOutputMetric" placeholder="例：完稿 2 頁 / 3 張立繪" class="w-40 px-3 py-1.5 rounded-lg bg-[#181B22] border border-white/10 text-xs text-sandWhite placeholder-gray-500 focus:outline-none focus:border-amberSand" />
+        </div>
+        <p class="text-[11px] text-gray-500">儲存後會自動累加至該模組的總完成度百分比（編輯舊紀錄時不會重複累加）。</p>
+      </div>
+
+      <!-- 今日創作狀態標籤 -->
+      <div>
+        <label class="block text-xs font-medium text-gray-300 mb-1.5">今日創作狀態與沙粒染色</label>
+        <div class="flex flex-wrap gap-2" id="moodTagsGroup">
+          <!-- JS 動態生成狀態標籤 -->
+        </div>
+        <input type="hidden" id="entryMood" value="🎨 完稿精修" />
+      </div>
+
+      <!-- 今日完成事項標題 -->
+      <div>
+        <label class="block text-xs font-medium text-gray-300 mb-1.5">今日核心完成事項（一句話總結） *</label>
+        <input type="text" id="entryTitle" required placeholder="例如：完成張蔚然與劍蘭花獸對峙分鏡草稿 P.12-15" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1115] border border-white/15 text-sm text-sandWhite placeholder-gray-500 focus:outline-none focus:border-terracotta" />
+      </div>
+
+      <!-- 詳細製作筆記（支援條列） -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="block text-xs font-medium text-gray-300">詳細工作筆記 / 修改細節</label>
+          <button type="button" onclick="insertBulletPoint()" class="text-[11px] text-amberSand hover:underline">+ 插入條列符號</button>
+        </div>
+        <textarea id="entryNotes" rows="4" placeholder="記錄今天具體畫了哪些細節、老師給了什麼修改建議、或是卡關突破的心得..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1115] border border-white/15 text-sm text-sandWhite placeholder-gray-500 focus:outline-none focus:border-terracotta leading-relaxed"></textarea>
+      </div>
+
+      <!-- 參考圖片網址（選填） -->
+      <div>
+        <label class="block text-xs font-medium text-gray-300 mb-1.5">進度截圖 / 草稿圖片連結（選填）</label>
+        <input type="url" id="entryImageUrl" placeholder="https://...（貼上圖床連結可於時間軸預覽）" class="w-full px-3.5 py-2 rounded-xl bg-[#0F1115] border border-white/15 text-xs text-sandWhite placeholder-gray-500 focus:outline-none focus:border-terracotta" />
+      </div>
+    </form>
+
+    <!-- 抽屜底部操作按鈕 -->
+    <div class="px-6 py-4 border-t border-white/10 bg-[#181B22] flex items-center justify-end gap-3">
+      <button type="button" onclick="closeEntryDrawer()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs sm:text-sm text-gray-300 transition">
+        取消
+      </button>
+      <button type="submit" form="progressForm" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-terracotta to-terracottaGlow hover:brightness-110 text-white font-medium text-xs sm:text-sm shadow-lg shadow-terracotta/25 transition">
+        儲存今日足跡
+      </button>
+    </div>
+  </aside>
+
+  <!-- 週報匯出預覽 Modal -->
+  <div id="weeklyModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-xl w-full p-6 border border-white/15 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-sandWhite flex items-center gap-2">
+          <span>📋 《濁沙》指導面談 / 進度週報</span>
+        </h3>
+        <button onclick="closeWeeklyModal()" class="text-gray-400 hover:text-white p-1">✕</button>
+      </div>
+      <p class="text-xs text-gray-400">已自動彙整你目前的五大模組完成度與近期每日製作紀錄，可直接複製貼給陳志隆老師或放進簡報：</p>
+      <textarea id="weeklyMarkdownText" rows="11" readonly class="w-full p-3.5 rounded-xl bg-[#0F1115] border border-white/15 text-xs font-mono text-gray-200 focus:outline-none leading-relaxed"></textarea>
+      <div class="flex justify-end gap-2.5">
+        <button onclick="closeWeeklyModal()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-gray-300">關閉</button>
+        <button onclick="copyWeeklyMarkdown()" class="px-4 py-2 rounded-xl bg-amberSand hover:brightness-110 text-obsidian font-semibold text-xs flex items-center gap-1.5">
+          <span>複製 Markdown 週報</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 重設確認 Modal（不使用原生 confirm()） -->
+  <div id="resetModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-terracotta/30 shadow-2xl space-y-4">
+      <h3 class="text-lg font-bold text-sandWhite">重設為《濁沙》初始範例資料？</h3>
+      <p class="text-xs text-gray-300 leading-relaxed">
+        這將會清除你目前手動新增的自訂紀錄，並還原為《濁沙》期中簡報（整體約 5% 起步、標準字漩渦定案、角色怪物設定等）的預設追蹤範本。建議先匯出 JSON 備份。
+      </p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-gray-300">取消</button>
+        <button onclick="confirmResetData()" class="px-4 py-2 rounded-xl bg-terracotta hover:brightness-110 text-white font-medium text-xs">確定重設</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 熱力圖浮動 Tooltip -->
+  <div id="heatTooltip" class="fixed pointer-events-none z-50 hidden px-3 py-2 rounded-xl bg-[#181B22]/95 border border-white/20 shadow-xl text-xs max-w-xs backdrop-blur-md">
+    <div id="tooltipDate" class="font-mono text-amberSand font-semibold"></div>
+    <div id="tooltipInfo" class="text-gray-200 mt-0.5"></div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 《濁沙》畢業專題核心資料結構與預設範例
+    // ==========================================
+    const STORAGE_KEY = 'dakusa_thesis_tracker_v1';
+
+    const DEFAULT_MODULES = [
+      {
+        id: 'comic',
+        name: '漫畫正篇',
+        targetText: '目標：3 話連載規格完稿',
+        unit: '話',
+        targetValue: 3,
+        currentValue: 0.25,
+        percent: 8,
+        color: '#D9534F', // 赤陶鏽紅
+        bgClass: 'bg-terracotta',
+        textClass: 'text-terracottaGlow',
+        weight: 0.35
+      },
+      {
+        id: 'artbook',
+        name: '世界觀設定集',
+        targetText: '目標：30 頁實體設定集',
+        unit: '頁',
+        targetValue: 30,
+        currentValue: 3,
+        percent: 10,
+        color: '#E5A93C', // 流沙琥珀金
+        bgClass: 'bg-amberSand',
+        textClass: 'text-amberSand',
+        weight: 0.25
+      },
+      {
+        id: 'character',
+        name: '角色與怪物設計',
+        targetText: '張蔚然、瑞綏安/劍蘭花獸、莊言墨/雛鳥、山羊人等',
+        unit: '組',
+        targetValue: 12,
+        currentValue: 2,
+        percent: 16,
+        color: '#4EA89E', // 靈魂青綠
+        bgClass: 'bg-spiritTeal',
+        textClass: 'text-spiritTeal',
+        weight: 0.15
+      },
+      {
+        id: 'visual',
+        name: '視覺與標準字設計',
+        targetText: '《濁沙》主視覺 Logo、同心圓漩渦、封面裝幀',
+        unit: '項',
+        targetValue: 5,
+        currentValue: 3,
+        percent: 60,
+        color: '#F3F4F6', // 純白沙粒
+        bgClass: 'bg-sandWhite',
+        textClass: 'text-sandWhite',
+        weight: 0.10
+      },
+      {
+        id: 'script',
+        name: '劇本與分鏡腳本',
+        targetText: '現實／沙型雙重世界、曆教／沙型研究所／太初主線',
+        unit: '幕',
+        targetValue: 9,
+        currentValue: 1,
+        percent: 12,
+        color: '#8B6BB7', // 暗紫懸疑
+        bgClass: 'bg-cultPurple',
+        textClass: 'text-cultPurple',
+        weight: 0.15
+      }
+    ];
+
+    const MOOD_TAGS = [
+      '🔥 爆肝衝刺',
+      '✨ 靈感爆發',
+      '🎨 完稿精修',
+      '📐 分鏡草稿',
+      '💬 老師指導修正',
+      '☕ 穩定推進'
+    ];
+
+    // 取得相對於今天前 N 天的 YYYY-MM-DD 字串，讓熱力圖無論何時打開都有近期足跡
+    function getRelativeDateStr(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return formatDateYMD(d);
+    }
+
+    function formatDateYMD(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function createInitialLogs() {
+      return [
+        {
+          id: 'log_init_1',
+          date: getRelativeDateStr(1),
+          module: 'visual',
+          hours: 4.5,
+          progressDelta: 15,
+          outputMetric: '主視覺標準字定案',
+          mood: '💬 老師指導修正',
+          title: '《濁沙》標準字漩渦減法結構與純白染紅主視覺定案',
+          notes: '• 依陳志隆老師建議拿掉多餘裝飾，聚焦「漩渦／沙漏」核心意象\n• 確立「純白為主體、赤陶鏽紅滲透」的色彩設定，呼應白沙接觸他人後染色的世界觀\n• 加入背景同心圓軌道與 Mixed Sand 垂直副標，並輸出高對比平滑向量底稿',
+          imageUrl: ''
+        },
+        {
+          id: 'log_init_2',
+          date: getRelativeDateStr(4),
+          module: 'character',
+          hours: 3.5,
+          progressDelta: 4,
+          outputMetric: '雙重對應設定 2 組',
+          mood: '🎨 完稿精修',
+          title: '梳理「現實人物」與「沙型怪物」雙重對應視覺設定',
+          notes: '• 細化引導員「瑞綏安」與守護型「劍蘭花獸」的形態連結\n• 確立植物人少女「莊言墨」對應翅膀過重無法飛翔的「雛鳥」意象\n• 補齊地下偶像異變「山羊人」與楊于景、關轍明的外套／曆教標誌預留框',
+          imageUrl: ''
+        },
+        {
+          id: 'log_init_3',
+          date: getRelativeDateStr(8),
+          module: 'artbook',
+          hours: 5.0,
+          progressDelta: 5,
+          outputMetric: '期中簡報 35 頁梳理',
+          mood: '🔥 爆肝衝刺',
+          title: '完成《濁沙》期中簡報 35 頁架構整理與單人製作時程規劃',
+          notes: '• 統整雙重世界觀（現實世界 vs. 精神沙型世界）與三大勢力衝突（曆教、政府沙型研究所、太初）\n• 訂定 115.9 至 117.3 單人獨立製作時程：漫畫三話＋30頁設定集\n• 修正 SWOT 分析欄位與目錄編號順序',
+          imageUrl: ''
+        },
+        {
+          id: 'log_init_4',
+          date: getRelativeDateStr(13),
+          module: 'script',
+          hours: 3.0,
+          progressDelta: 4,
+          outputMetric: '第一話開頭分鏡',
+          mood: '📐 分鏡草稿',
+          title: '主角張蔚然台北市中心恐攻倖存與「五百人沙型植入」序章分鏡',
+          notes: '• 描繪台北街頭恐攻後現實與沙型世界重疊的視覺衝擊\n• 刻畫張蔚然體內被迫承載五百多名死者意識、在沙型世界顯現人形姿態的初登場分鏡',
+          imageUrl: ''
+        },
+        {
+          id: 'log_init_5',
+          date: getRelativeDateStr(19),
+          module: 'comic',
+          hours: 4.0,
+          progressDelta: 3,
+          outputMetric: '封面與扉頁草稿',
+          mood: '✨ 靈感爆發',
+          title: '繪製巨龍、猛禽與花獸對峙張力草稿與森林少女氛圍光影測試',
+          notes: '• 測試暗黑奇幻筆觸張力與黑白對比節奏\n• 確定設定集與漫畫彩頁的冷暖光影基調',
+          imageUrl: ''
+        },
+        {
+          id: 'log_init_6',
+          date: getRelativeDateStr(26),
+          module: 'visual',
+          hours: 2.5,
+          progressDelta: 5,
+          outputMetric: 'Logo 向量化優化',
+          mood: '☕ 穩定推進',
+          title: '調整《濁沙》向量錨點平滑度與筆劃負空間留白',
+          notes: '• 使用 Illustrator 簡化曲線與轉角臨界點保留銳利尖刺感\n• 確保未來縮小印製在漫畫書背或周邊貼紙時不會糊成一團',
+          imageUrl: ''
+        }
+      ];
+    }
+
+    // 應用程式狀態
+    let appState = {
+      modules: [],
+      logs: [],
+      selectedModuleFilter: 'all',
+      selectedDateFilter: null
+    };
+
+    let radarChartInstance = null;
+
+    // ==========================================
+    // 2. 初始化與 LocalStorage 讀寫
+    // ==========================================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.modules) && Array.isArray(parsed.logs)) {
+            appState.modules = parsed.modules;
+            appState.logs = parsed.logs;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('讀取儲存資料失敗，將使用預設範本:', e);
+      }
+      appState.modules = JSON.parse(JSON.stringify(DEFAULT_MODULES));
+      appState.logs = createInitialLogs();
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          modules: appState.modules,
+          logs: appState.logs
+        }));
+      } catch (e) {
+        showToast('儲存空間已滿，建議匯出 JSON 備份！', 'error');
+      }
+    }
+
+    // ==========================================
+    // 3. 畫面渲染核心函式
+    // ==========================================
+    function renderAll() {
+      renderKPIs();
+      renderModules();
+      renderRadarChart();
+      renderHeatmap();
+      renderTimeline();
+    }
+
+    // 渲染四大 KPI 與動態沙漏
+    function renderKPIs() {
+      // 1. 加權總進度
+      let weightedSum = 0;
+      let weightTotal = 0;
+      appState.modules.forEach(m => {
+        const w = m.weight || 0.2;
+        weightedSum += m.percent * w;
+        weightTotal += w;
+      });
+      const overall = Math.round(weightedSum / (weightTotal || 1));
+      document.getElementById('overallPercentText').textContent = `${overall}%`;
+
+      // 更新狀態標籤
+      const tagEl = document.getElementById('overallStatusTag');
+      if (overall < 15) tagEl.textContent = '白沙初凝 · 開拓期';
+      else if (overall < 40) tagEl.textContent = '色彩滲透 · 穩定推進';
+      else if (overall < 75) tagEl.textContent = '漩渦成形 · 加速完稿';
+      else tagEl.textContent = '濁沙匯聚 · 衝刺收尾';
+
+      // 更新沙漏 SVG 高度（上半部白沙從 y=10..37 往下縮，下半部紅沙從 y=70 往上長）
+      const topHeight = Math.max(2, 27 * (1 - overall / 100));
+      const topY = 37 - topHeight;
+      document.getElementById('topSandRect').setAttribute('y', topY.toFixed(1));
+      document.getElementById('topSandRect').setAttribute('height', topHeight.toFixed(1));
+
+      const bottomHeight = Math.max(2, 29 * (overall / 100));
+      const bottomY = 70 - bottomHeight;
+      document.getElementById('bottomSandRect').setAttribute('y', bottomY.toFixed(1));
+      document.getElementById('bottomSandRect').setAttribute('height', bottomHeight.toFixed(1));
+
+      // 2. 距離 117.3 (2028-03-31) 倒數
+      const startDate = new Date('2026-09-01T00:00:00');
+      const endDate = new Date('2028-03-31T23:59:59');
+      const now = new Date();
+      const totalDuration = endDate - startDate;
+      const remainingMs = Math.max(0, endDate - now);
+      const daysRemaining = Math.ceil(remainingMs / (1000 * 60 * 60 * 24));
+      const elapsedPct = Math.min(100, Math.max(0, Math.round(((now - startDate) / totalDuration) * 100)));
+
+      document.getElementById('daysRemainingText').textContent = daysRemaining.toLocaleString();
+      document.getElementById('timelineElapsedBar').style.width = `${elapsedPct}%`;
+      document.getElementById('elapsedPercentLabel').textContent = `時程已過 ${elapsedPct}%`;
+
+      // 3. 累計時數與紀錄筆數
+      const totalHours = appState.logs.reduce((sum, item) => sum + (parseFloat(item.hours) || 0), 0);
+      const count = appState.logs.length;
+      const avgHours = count > 0 ? (totalHours / count).toFixed(1) : 0;
+
+      document.getElementById('totalHoursText').textContent = Number.isInteger(totalHours) ? totalHours : totalHours.toFixed(1);
+      document.getElementById('totalLogsCountBadge').textContent = `${count} 筆足跡`;
+      document.getElementById('avgHoursSubtext').innerHTML = `平均每次創作投入 <span class="text-gray-200 font-medium">${avgHours}</span> 小時`;
+
+      // 4. 活躍天數與連續創作 Streak
+      const uniqueDates = [...new Set(appState.logs.map(l => l.date))].sort();
+      document.getElementById('activeDaysText').textContent = uniqueDates.length;
+
+      const todayStr = formatDateYMD(new Date());
+      const yesterdayStr = getRelativeDateStr(1);
+      const todayBadge = document.getElementById('todayLoggedBadge');
+      if (uniqueDates.includes(todayStr)) {
+        todayBadge.textContent = '✨ 今日已染上色彩';
+        todayBadge.className = 'text-[11px] px-2 py-0.5 rounded-md bg-terracotta/20 text-terracottaGlow border border-terracotta/30';
+      } else {
+        todayBadge.textContent = '今日尚未染色';
+        todayBadge.className = 'text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-gray-400';
+      }
+
+      // 計算連續天數（從今天或昨天往回算）
+      let streak = 0;
+      let checkDate = uniqueDates.includes(todayStr) ? new Date() : (uniqueDates.includes(yesterdayStr) ? new Date(Date.now() - 86400000) : null);
+      if (checkDate) {
+        const dateSet = new Set(uniqueDates);
+        while (dateSet.has(formatDateYMD(checkDate))) {
+          streak++;
+          checkDate.setDate(checkDate.getDate() - 1);
+        }
+      }
+      document.getElementById('streakBadge').textContent = `🔥 連續 ${streak} 天`;
+    }
+
+    // 渲染五大核心模組卡片
+    function renderModules() {
+      const container = document.getElementById('modulesContainer');
+      container.innerHTML = '';
+
+      appState.modules.forEach(mod => {
+        const isSelected = appState.selectedModuleFilter === mod.id;
+        const modLogsCount = appState.logs.filter(l => l.module === mod.id).length;
+        const modHours = appState.logs
+          .filter(l => l.module === mod.id)
+          .reduce((acc, cur) => acc + (parseFloat(cur.hours) || 0), 0);
+
+        const card = document.createElement('div');
+        card.className = `p-3.5 rounded-xl border transition cursor-pointer ${
+          isSelected
+            ? 'bg-white/10 border-terracotta shadow-lg shadow-terracotta/10'
+            : 'bg-[#12141A]/90 border-white/8 hover:border-white/20'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2" onclick="toggleModuleFilter('${mod.id}')">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-full flex-shrink-0" style="background-color: ${mod.color}; box-shadow: 0 0 8px ${mod.color}80;"></span>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm text-sandWhite">${mod.name}</span>
+                  <span class="text-[11px] text-gray-400">(${modLogsCount} 筆 · ${modHours}h)</span>
+                </div>
+                <p class="text-[11px] text-gray-400 line-clamp-1">${mod.targetText}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+              <button onclick="adjustModulePercent('${mod.id}', -2)" class="w-6 h-6 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 text-xs flex items-center justify-center transition" title="微調 -2%">-</button>
+              <span class="font-mono text-sm font-bold w-11 text-right" style="color: ${mod.color};">${mod.percent}%</span>
+              <button onclick="adjustModulePercent('${mod.id}', 2)" class="w-6 h-6 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 text-xs flex items-center justify-center transition" title="微調 +2%">+</button>
+            </div>
+          </div>
+
+          <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden" onclick="toggleModuleFilter('${mod.id}')">
+            <div class="h-full rounded-full transition-all duration-500" style="width: ${mod.percent}%; background-color: ${mod.color};"></div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      const clearBtn = document.getElementById('clearFilterBtn');
+      if (appState.selectedModuleFilter !== 'all') {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    // 渲染五大模組平衡雷達圖
+    function renderRadarChart() {
+      const ctx = document.getElementById('moduleRadarChart').getContext('2d');
+      const labels = appState.modules.map(m => m.name);
+      const dataValues = appState.modules.map(m => m.percent);
+
+      if (radarChartInstance) {
+        radarChartInstance.data.labels = labels;
+        radarChartInstance.data.datasets[0].data = dataValues;
+        radarChartInstance.update();
+        return;
+      }
+
+      radarChartInstance = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: '完成度 (%)',
+            data: dataValues,
+            backgroundColor: 'rgba(217, 83, 79, 0.24)',
+            borderColor: '#E06C53',
+            borderWidth: 2,
+            pointBackgroundColor: '#F3F4F6',
+            pointBorderColor: '#D9534F',
+            pointHoverBackgroundColor: '#E5A93C',
+            pointRadius: 3.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: {
+                stepSize: 25,
+                display: false
+              },
+              grid: {
+                color: 'rgba(243, 244, 246, 0.1)'
+              },
+              angleLines: {
+                color: 'rgba(243, 244, 246, 0.12)'
+              },
+              pointLabels: {
+                color: '#D1D5DB',
+                font: {
+                  family: "'Noto Sans TC', 'Inter', sans-serif",
+                  size: 11
+                }
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              backgroundColor: 'rgba(24, 27, 34, 0.95)',
+              titleColor: '#F3F4F6',
+              bodyColor: '#E5A93C',
+              borderColor: 'rgba(255,255,255,0.15)',
+              borderWidth: 1,
+              callbacks: {
+                label: (ctx) => ` 目前完成度：${ctx.raw}%`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // 渲染 GitHub 風格「流沙染色」熱力圖（過去 28 週 = 196 天）
+    function renderHeatmap() {
+      const grid = document.getElementById('heatmapGrid');
+      const monthsRow = document.getElementById('heatmapMonthsRow');
+      grid.innerHTML = '';
+      monthsRow.innerHTML = '';
+
+      // 彙整每天的總時數與紀錄標題
+      const dailyMap = {};
+      appState.logs.forEach(log => {
+        if (!dailyMap[log.date]) {
+          dailyMap[log.date] = { hours: 0, items: [] };
+        }
+        dailyMap[log.date].hours += parseFloat(log.hours) || 0;
+        dailyMap[log.date].items.push(log.title);
+      });
+
+      const totalWeeks = 28;
+      const today = new Date();
+      // 找出本週日作為網格最後一格，確保星期一到星期日對齊
+      const dayOfWeek = today.getDay(); // 0(日) ~ 6(六)
+      const daysUntilSunday = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
+      const endDate = new Date(today);
+      endDate.setDate(today.getDate() + daysUntilSunday);
+
+      const startDate = new Date(endDate);
+      startDate.setDate(endDate.getDate() - (totalWeeks * 7 - 1));
+
+      let lastMonth = -1;
+      const monthNames = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+
+      for (let w = 0; w < totalWeeks; w++) {
+        // 處理上方月份標籤
+        const weekStart = new Date(startDate);
+        weekStart.setDate(startDate.getDate() + w * 7);
+        const m = weekStart.getMonth();
+        const monthSpan = document.createElement('div');
+        monthSpan.className = 'flex-1 text-left';
+        if (m !== lastMonth) {
+          monthSpan.textContent = monthNames[m];
+          lastMonth = m;
+        }
+        monthsRow.appendChild(monthSpan);
+
+        for (let d = 0; d < 7; d++) {
+          const cellDate = new Date(startDate);
+          cellDate.setDate(startDate.getDate() + w * 7 + d);
+          const dateStr = formatDateYMD(cellDate);
+          const isFuture = cellDate > today;
+          const record = dailyMap[dateStr];
+          const hours = record ? record.hours : 0;
+
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.dataset.date = dateStr;
+
+          // 決定染色等級
+          let colorStyle = 'background-color: #1D2029; border-color: rgba(255,255,255,0.06);';
+          if (isFuture) {
+            colorStyle = 'background-color: rgba(255,255,255,0.02); border-color: transparent; opacity: 0.35;';
+          } else if (hours > 0 && hours < 2) {
+            colorStyle = 'background-color: #6B533B; border-color: rgba(229,169,60,0.3);';
+          } else if (hours >= 2 && hours < 4) {
+            colorStyle = 'background-color: #C4823B; border-color: rgba(229,169,60,0.5);';
+          } else if (hours >= 4 && hours < 6) {
+            colorStyle = 'background-color: #D9534F; border-color: rgba(224,108,83,0.7);';
+          } else if (hours >= 6) {
+            colorStyle = 'background-color: #FF6B5B; border-color: #F3F4F6; box-shadow: 0 0 8px rgba(255,107,91,0.55);';
+          }
+
+          const isSelectedDate = appState.selectedDateFilter === dateStr;
+          cell.className = `heat-cell w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-[4px] border relative ${
+            isSelectedDate ? 'ring-2 ring-sandWhite scale-125 z-10' : ''
+          }`;
+          cell.style = colorStyle;
+
+          // 滑鼠懸停 Tooltip
+          cell.addEventListener('mouseenter', (e) => {
+            const tooltip = document.getElementById('heatTooltip');
+            document.getElementById('tooltipDate').textContent = `${dateStr}${isFuture ? '（未來日期）' : ''}`;
+            if (record) {
+              document.getElementById('tooltipInfo').innerHTML = `投入 <span class="text-amberSand font-bold">${record.hours} 小時</span>（${record.items.length} 項）<br/><span class="text-gray-400 text-[11px]">• ${record.items[0]}</span>`;
+            } else {
+              document.getElementById('tooltipInfo').textContent = isFuture ? '尚未抵達的創作日' : '純白未染色（無紀錄）';
+            }
+            tooltip.classList.remove('hidden');
+            positionTooltip(e);
+          });
+          cell.addEventListener('mousemove', positionTooltip);
+          cell.addEventListener('mouseleave', () => {
+            document.getElementById('heatTooltip').classList.add('hidden');
+          });
+
+          // 點擊篩選該日
+          cell.addEventListener('click', () => {
+            if (appState.selectedDateFilter === dateStr) {
+              clearDateFilter();
+            } else {
+              appState.selectedDateFilter = dateStr;
+              updateSelectedDateBanner();
+              renderHeatmap();
+              renderTimeline();
+            }
+          });
+
+          grid.appendChild(cell);
+        }
+      }
+      updateSelectedDateBanner();
+    }
+
+    function positionTooltip(e) {
+      const tooltip = document.getElementById('heatTooltip');
+      const x = Math.min(window.innerWidth - 240, e.clientX + 12);
+      const y = Math.max(12, e.clientY - 58);
+      tooltip.style.left = `${x}px`;
+      tooltip.style.top = `${y}px`;
+    }
+
+    function updateSelectedDateBanner() {
+      const dateDisp = document.getElementById('selectedDateDisplay');
+      const summaryDisp = document.getElementById('selectedDaySummary');
+      const clearBtn = document.getElementById('clearDateFilterBtn');
+
+      if (!appState.selectedDateFilter) {
+        dateDisp.textContent = '全部日期';
+        summaryDisp.textContent = '目前顯示所有創作日誌，點擊上方熱力圖方格可查看特定日期的進度細節。';
+        clearBtn.classList.add('hidden');
+      } else {
+        const dayLogs = appState.logs.filter(l => l.date === appState.selectedDateFilter);
+        const hrs = dayLogs.reduce((s, l) => s + (parseFloat(l.hours) || 0), 0);
+        dateDisp.textContent = appState.selectedDateFilter;
+        if (dayLogs.length > 0) {
+          summaryDisp.innerHTML = `當天共完成 <span class="text-sandWhite font-semibold">${dayLogs.length} 項進度</span>，累計投入 <span class="text-amberSand font-semibold">${hrs} 小時</span>。`;
+        } else {
+          summaryDisp.textContent = '這一天目前還是純白空沙格，點擊右側按鈕可補記進度。';
+        }
+        clearBtn.classList.remove('hidden');
+      }
+    }
+
+    // 渲染每日創作足跡時間軸
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      const keyword = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      // 依日期由新到舊排序
+      const sortedLogs = [...appState.logs].sort((a, b) => b.date.localeCompare(a.date));
+
+      const filtered = sortedLogs.filter(log => {
+        if (appState.selectedModuleFilter !== 'all' && log.module !== appState.selectedModuleFilter) {
+          return false;
+        }
+        if (appState.selectedDateFilter && log.date !== appState.selectedDateFilter) {
+          return false;
+        }
+        if (keyword) {
+          const haystack = `${log.title} ${log.notes} ${log.mood} ${log.outputMetric || ''}`.toLowerCase();
+          if (!haystack.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('filteredLogCount').textContent = `${filtered.length} 筆`;
+      container.innerHTML = '';
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="py-12 text-center bg-white/[0.02] rounded-2xl border border-dashed border-white/10 -ml-6 sm:-ml-8">
+            <p class="text-sm text-gray-300">找不到符合條件的創作足跡</p>
+            <p class="text-xs text-gray-500 mt-1">試著清除篩選條件，或點擊右上角「紀錄今日進度」留下新的沙粒痕跡！</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(log => {
+        const mod = appState.modules.find(m => m.id === log.module) || appState.modules[0];
+        const formattedNotes = (log.notes || '')
+          .split('\n')
+          .map(line => `<p class="text-xs sm:text-sm text-gray-300 leading-relaxed">${escapeHTML(line)}</p>`)
+          .join('');
+
+        const itemEl = document.createElement('article');
+        itemEl.className = 'relative group';
+
+        itemEl.innerHTML = `
+          <!-- 時間軸左側染色圓點 -->
+          <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full border-2 border-[#0F1115] transition-transform group-hover:scale-125" style="background-color: ${mod.color}; box-shadow: 0 0 10px ${mod.color};"></span>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#12141A]/90 border border-white/8 hover:border-white/20 transition">
+            <!-- 卡片頂部資訊列 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-semibold text-amberSand bg-amberSand/10 px-2.5 py-0.5 rounded-md border border-amberSand/20">${log.date}</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-md border" style="color: ${mod.color}; border-color: ${mod.color}40; background-color: ${mod.color}15;">
+                  ${mod.name}
+                </span>
+                <span class="text-xs px-2 py-0.5 rounded-md bg-white/5 text-gray-300">${escapeHTML(log.mood || '☕ 穩定推進')}</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                ${log.outputMetric ? `<span class="text-xs px-2 py-0.5 rounded-md bg-spiritTeal/15 text-spiritTeal border border-spiritTeal/25">${escapeHTML(log.outputMetric)}</span>` : ''}
+                <span class="text-xs font-semibold text-sandWhite bg-white/8 px-2.5 py-0.5 rounded-md">⏱ ${log.hours}h</span>
+                
+                <!-- 編輯與刪除按鈕 -->
+                <div class="flex items-center gap-1 ml-1 opacity-80 group-hover:opacity-100 transition">
+                  <button onclick="editLog('${log.id}')" class="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-amberSand transition" title="編輯此筆紀錄">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                  </button>
+                  <button onclick="deleteLog('${log.id}')" class="p-1.5 rounded-lg hover:bg-terracotta/20 text-gray-400 hover:text-terracotta transition" title="刪除此筆紀錄">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 標題與筆記 -->
+            <h3 class="text-base font-bold text-sandWhite mb-2">${escapeHTML(log.title)}</h3>
+            <div class="space-y-1 pl-1 border-l-2 border-white/10">
+              ${formattedNotes}
+            </div>
+
+            <!-- 選填圖片預覽 -->
+            ${log.imageUrl ? `
+              <div class="mt-3">
+                <img src="${escapeHTML(log.imageUrl)}" alt="製作進度附圖" class="max-h-56 rounded-xl border border-white/10 object-cover" onerror="this.style.display='none'" />
+              </div>
+            ` : ''}
+          </div>
+        `;
+        container.appendChild(itemEl);
+      });
+    }
+
+    // ==========================================
+    // 4. 互動操作：模組微調、篩選、抽屜表單
+    // ==========================================
+    function adjustModulePercent(moduleId, delta) {
+      const mod = appState.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      mod.percent = Math.min(100, Math.max(0, mod.percent + delta));
+      saveState();
+      renderKPIs();
+      renderModules();
+      renderRadarChart();
+      showToast(`已更新「${mod.name}」進度為 ${mod.percent}%`);
+    }
+
+    function toggleModuleFilter(moduleId) {
+      if (appState.selectedModuleFilter === moduleId) {
+        appState.selectedModuleFilter = 'all';
+      } else {
+        appState.selectedModuleFilter = moduleId;
+      }
+      document.getElementById('moduleFilterSelect').value = appState.selectedModuleFilter;
+      renderModules();
+      renderTimeline();
+    }
+
+    function handleModuleSelectChange(val) {
+      appState.selectedModuleFilter = val;
+      renderModules();
+      renderTimeline();
+    }
+
+    function resetModuleFilter() {
+      appState.selectedModuleFilter = 'all';
+      document.getElementById('moduleFilterSelect').value = 'all';
+      renderModules();
+      renderTimeline();
+    }
+
+    function clearDateFilter() {
+      appState.selectedDateFilter = null;
+      renderHeatmap();
+      renderTimeline();
+    }
+
+    // 初始化表單內的模組與狀態標籤按鈕
+    function initFormOptions() {
+      const modGroup = document.getElementById('moduleRadioGroup');
+      modGroup.innerHTML = '';
+      DEFAULT_MODULES.forEach(mod => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.modId = mod.id;
+        btn.className = 'mod-option-btn px-3 py-2 rounded-xl border text-xs font-medium text-left flex items-center gap-2 transition bg-[#0F1115] border-white/10 text-gray-300 hover:border-white/25';
+        btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background-color:${mod.color}"></span><span class="truncate">${mod.name}</span>`;
+        btn.onclick = () => selectFormModule(mod.id);
+        modGroup.appendChild(btn);
+      });
+
+      const moodGroup = document.getElementById('moodTagsGroup');
+      moodGroup.innerHTML = '';
+      MOOD_TAGS.forEach(tag => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.mood = tag;
+        btn.className = 'mood-option-btn px-3 py-1.5 rounded-xl border text-xs transition bg-[#0F1115] border-white/10 text-gray-300 hover:border-white/25';
+        btn.textContent = tag;
+        btn.onclick = () => selectFormMood(tag);
+        moodGroup.appendChild(btn);
+      });
+    }
+
+    function selectFormModule(modId) {
+      document.getElementById('entryModule').value = modId;
+      document.querySelectorAll('.mod-option-btn').forEach(btn => {
+        if (btn.dataset.modId === modId) {
+          btn.classList.add('border-terracotta', 'bg-terracotta/15', 'text-sandWhite');
+          btn.classList.remove('border-white/10', 'bg-[#0F1115]', 'text-gray-300');
+        } else {
+          btn.classList.remove('border-terracotta', 'bg-terracotta/15', 'text-sandWhite');
+          btn.classList.add('border-white/10', 'bg-[#0F1115]', 'text-gray-300');
+        }
+      });
+    }
+
+    function selectFormMood(mood) {
+      document.getElementById('entryMood').value = mood;
+      document.querySelectorAll('.mood-option-btn').forEach(btn => {
+        if (btn.dataset.mood === mood) {
+          btn.classList.add('border-amberSand', 'bg-amberSand/15', 'text-amberSand');
+          btn.classList.remove('border-white/10', 'bg-[#0F1115]', 'text-gray-300');
+        } else {
+          btn.classList.remove('border-amberSand', 'bg-amberSand/15', 'text-amberSand');
+          btn.classList.add('border-white/10', 'bg-[#0F1115]', 'text-gray-300');
+        }
+      });
+    }
+
+    function setQuickHours(h) {
+      document.getElementById('entryHours').value = h;
+    }
+
+    function insertBulletPoint() {
+      const textarea = document.getElementById('entryNotes');
+      const prefix = textarea.value.length > 0 && !textarea.value.endsWith('\n') ? '\n• ' : '• ';
+      textarea.value += prefix;
+      textarea.focus();
+    }
+
+    function openEntryDrawer(customDate = null) {
+      document.getElementById('drawerTitle').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span><span>紀錄今日畢製進度</span>`;
+      document.getElementById('entryId').value = '';
+      document.getElementById('entryDate').value = customDate || formatDateYMD(new Date());
+      document.getElementById('entryHours').value = '2.5';
+      document.getElementById('entryProgressDelta').value = '2';
+      document.getElementById('progressDeltaPreview').textContent = '+2%';
+      document.getElementById('entryOutputMetric').value = '';
+      document.getElementById('entryTitle').value = '';
+      document.getElementById('entryNotes').value = '';
+      document.getElementById('entryImageUrl').value = '';
+
+      selectFormModule(appState.selectedModuleFilter !== 'all' ? appState.selectedModuleFilter : 'comic');
+      selectFormMood('🎨 完稿精修');
+
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      document.getElementById('entryDrawer').classList.remove('translate-x-full');
+    }
+
+    function openEntryDrawerForSelectedDate() {
+      openEntryDrawer(appState.selectedDateFilter || formatDateYMD(new Date()));
+    }
+
+    function closeEntryDrawer() {
+      document.getElementById('entryDrawer').classList.add('translate-x-full');
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+    }
+
+    function editLog(logId) {
+      const log = appState.logs.find(l => l.id === logId);
+      if (!log) return;
+
+      document.getElementById('drawerTitle').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amberSand"></span><span>編輯創作足跡</span>`;
+      document.getElementById('entryId').value = log.id;
+      document.getElementById('entryDate').value = log.date;
+      document.getElementById('entryHours').value = log.hours;
+      document.getElementById('entryProgressDelta').value = 0;
+      document.getElementById('progressDeltaPreview').textContent = '+0%';
+      document.getElementById('entryOutputMetric').value = log.outputMetric || '';
+      document.getElementById('entryTitle').value = log.title;
+      document.getElementById('entryNotes').value = log.notes || '';
+      document.getElementById('entryImageUrl').value = log.imageUrl || '';
+
+      selectFormModule(log.module);
+      selectFormMood(log.mood || '🎨 完稿精修');
+
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      document.getElementById('entryDrawer').classList.remove('translate-x-full');
+    }
+
+    function deleteLog(logId) {
+      const idx = appState.logs.findIndex(l => l.id === logId);
+      if (idx === -1) return;
+      appState.logs.splice(idx, 1);
+      saveState();
+      renderAll();
+      showToast('已移除該筆創作足跡');
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('entryId').value;
+      const date = document.getElementById('entryDate').value;
+      const hours = parseFloat(document.getElementById('entryHours').value) || 1;
+      const module = document.getElementById('entryModule').value;
+      const delta = parseInt(document.getElementById('entryProgressDelta').value, 10) || 0;
+      const outputMetric = document.getElementById('entryOutputMetric').value.trim();
+      const mood = document.getElementById('entryMood').value;
+      const title = document.getElementById('entryTitle').value.trim();
+      const notes = document.getElementById('entryNotes').value.trim();
+      const imageUrl = document.getElementById('entryImageUrl').value.trim();
+
+      if (!title || !date) return;
+
+      if (id) {
+        // 更新既有紀錄
+        const existing = appState.logs.find(l => l.id === id);
+        if (existing) {
+          Object.assign(existing, { date, hours, module, outputMetric, mood, title, notes, imageUrl });
+        }
+        if (delta > 0) {
+          const targetMod = appState.modules.find(m => m.id === module);
+          if (targetMod) targetMod.percent = Math.min(100, targetMod.percent + delta);
+        }
+        showToast('已更新創作足跡紀錄！');
+      } else {
+        // 新增紀錄
+        const newLog = {
+          id: 'log_' + Date.now(),
+          date,
+          module,
+          hours,
+          progressDelta: delta,
+          outputMetric,
+          mood,
+          title,
+          notes,
+          imageUrl
+        };
+        appState.logs.unshift(newLog);
+
+        // 自動累加該模組進度
+        if (delta > 0) {
+          const targetMod = appState.modules.find(m => m.id === module);
+          if (targetMod) {
+            targetMod.percent = Math.min(100, targetMod.percent + delta);
+          }
+        }
+        showToast(`✨ 已為 ${date} 染上新的創作足跡！`);
+      }
+
+      saveState();
+      closeEntryDrawer();
+      renderAll();
+    }
+
+    // ==========================================
+    // 5. 匯出週報、JSON 備份與重設功能
+    // ==========================================
+    function exportWeeklyMarkdown() {
+      let weightedSum = 0;
+      appState.modules.forEach(m => { weightedSum += m.percent * m.weight; });
+      const overall = Math.round(weightedSum);
+      const totalHours = appState.logs.reduce((s, l) => s + (parseFloat(l.hours) || 0), 0);
+
+      const moduleLines = appState.modules
+        .map(m => `- **${m.name}**：${m.percent}%（${m.targetText}）`)
+        .join('\n');
+
+      const recentLogs = [...appState.logs]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 5)
+        .map(l => {
+          const modName = (appState.modules.find(m => m.id === l.module) || {}).name || '';
+          return `### [${l.date}] ${l.title}（${modName} · ${l.hours}h）\n${l.notes}`;
+        })
+        .join('\n\n');
+
+      const md = `# 畢業專題《濁沙》Mixed Sand — 製作進度彙報
+- **製作人**：陳瑋涵（銳柔工作室）
+- **指導老師**：陳志隆
+- **整體總進度**：${overall}%（累計投入 ${totalHours} 小時 / 共 ${appState.logs.length} 筆創作紀錄）
+
+## 一、五大核心產出模組進度
+${moduleLines}
+
+## 二、近期重點製作紀錄
+${recentLogs}
+`;
+      document.getElementById('weeklyMarkdownText').value = md;
+      document.getElementById('weeklyModal').classList.remove('hidden');
+    }
+
+    function closeWeeklyModal() {
+      document.getElementById('weeklyModal').classList.add('hidden');
+    }
+
+    function copyWeeklyMarkdown() {
+      const textarea = document.getElementById('weeklyMarkdownText');
+      textarea.select();
+      document.execCommand('copy');
+      showToast('已複製 Markdown 週報至剪貼簿！');
+    }
+
+    function toggleDataMenu() {
+      document.getElementById('dataMenu').classList.toggle('hidden');
+    }
+
+    function exportJSON() {
+      const dataStr = JSON.stringify({
+        project: '濁沙 Mixed Sand',
+        exportedAt: new Date().toISOString(),
+        modules: appState.modules,
+        logs: appState.logs
+      }, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `濁沙畢製進度備份_${formatDateYMD(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已下載 JSON 備份檔案');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.modules) && Array.isArray(parsed.logs)) {
+            appState.modules = parsed.modules;
+            appState.logs = parsed.logs;
+            saveState();
+            renderAll();
+            showToast('成功還原《濁沙》進度資料！');
+          } else {
+            showToast('檔案格式不符，請選擇正確的備份檔', 'error');
+          }
+        } catch (err) {
+          showToast('JSON 解析失敗，請確認檔案完整性', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+    function confirmResetData() {
+      appState.modules = JSON.parse(JSON.stringify(DEFAULT_MODULES));
+      appState.logs = createInitialLogs();
+      appState.selectedModuleFilter = 'all';
+      appState.selectedDateFilter = null;
+      saveState();
+      renderAll();
+      closeResetModal();
+      showToast('已還原為《濁沙》初始範例資料');
+    }
+
+    // 浮動提示訊息（取代 alert）
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const borderColor = type === 'error' ? 'border-terracotta' : 'border-amberSand/50';
+      toast.className = `px-4 py-2.5 rounded-xl bg-[#181B22]/95 border ${borderColor} text-xs sm:text-sm text-sandWhite shadow-2xl backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 點擊外部關閉資料管理下拉選單
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('dataMenuWrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        document.getElementById('dataMenu').classList.add('hidden');
+      }
+    });
+
+    // ==========================================
+    // 6. 背景流沙粒子特效 Canvas
+    // ==========================================
+    function initSandParticles() {
+      const canvas = document.getElementById('sandCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const colors = ['#F3F4F6', '#E5A93C', '#D9534F', '#E06C53'];
+      const particles = Array.from({ length: 48 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.6 + 0.5,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: Math.random() * 0.35 + 0.1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: Math.random() * 0.5 + 0.15
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y > height) {
+            p.y = -5;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width) p.x = 0;
+          if (p.x < 0) p.x = width;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.alpha;
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // 啟動應用程式
+    window.addEventListener('DOMContentLoaded', () => {
+      initSandParticles();
+      initFormOptions();
+      loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
