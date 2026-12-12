@@ -39,9 +39,6 @@
     };
   </script>
   <style>
-    /* ==========================================
-       主題色彩系統變數（預設 ☀️ 白晝純白 / 切換 🌙 暗夜濁沙）
-       ========================================== */
     :root {
       --bg-page: #F8F9FA;
       --text-main: #0F172A;
@@ -83,20 +80,10 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--scroll-track);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--scroll-thumb);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #d95338;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--scroll-track); }
+    ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d95338; }
 
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
@@ -106,18 +93,9 @@
       from { transform: rotate(360deg); }
       to { transform: rotate(0deg); }
     }
-    .vortex-ring-1 {
-      animation: spinSlow 80s linear infinite;
-      transform-origin: 500px 500px;
-    }
-    .vortex-ring-2 {
-      animation: spinReverseSlow 110s linear infinite;
-      transform-origin: 500px 500px;
-    }
-    .vortex-ring-3 {
-      animation: spinSlow 145s linear infinite;
-      transform-origin: 500px 500px;
-    }
+    .vortex-ring-1 { animation: spinSlow 80s linear infinite; transform-origin: 500px 500px; }
+    .vortex-ring-2 { animation: spinReverseSlow 110s linear infinite; transform-origin: 500px 500px; }
+    .vortex-ring-3 { animation: spinSlow 145s linear infinite; transform-origin: 500px 500px; }
 
     .glass-card {
       background: var(--card-bg);
@@ -133,9 +111,7 @@
       border-color: var(--card-border);
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
-    .theme-inner-box:hover {
-      background-color: var(--inner-hover);
-    }
+    .theme-inner-box:hover { background-color: var(--inner-hover); }
 
     .theme-input {
       background-color: var(--input-bg);
@@ -166,34 +142,22 @@
       box-shadow: 0 0 8px rgba(217, 83, 56, 0.55);
     }
 
-    .heat-cell {
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-    .heat-cell:hover {
-      transform: scale(1.28);
-      z-index: 20;
-    }
+    .heat-cell { transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+    .heat-cell:hover { transform: scale(1.28); z-index: 20; }
 
-    /* 手風琴平滑展開動畫 */
     .accordion-content {
       display: grid;
       grid-template-rows: 0fr;
       transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
-    .accordion-content.open {
-      grid-template-rows: 1fr;
-    }
-    .accordion-inner {
-      overflow: hidden;
-    }
+    .accordion-content.open { grid-template-rows: 1fr; }
+    .accordion-inner { overflow: hidden; }
   </style>
 </head>
 <body class="min-h-screen relative selection:bg-terracotta selection:text-white">
 
-  <!-- 背景強化版斜向風吹與中心漩渦流沙畫布（125顆粒子＋拖尾感） -->
   <canvas id="sandCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
 
-  <!-- 背景《濁沙》同心圓精神漩渦軌道裝飾 -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-center" style="opacity: var(--vortex-opacity);">
     <svg class="w-[1120px] h-[1120px] max-w-none" viewBox="0 0 1000 1000" fill="none">
       <circle cx="500" cy="500" r="185" stroke="url(#vortexGrad1)" stroke-width="1.2" stroke-dasharray="14 8" class="vortex-ring-1" />
@@ -214,16 +178,14 @@
     </svg>
   </div>
 
-  <!-- Toast 通知氣泡 -->
   <div id="toastContainer" class="fixed bottom-24 sm:bottom-8 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-30 glass-card border-b border-slate-200 dark:border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- 品牌與標題識別 -->
       <div class="flex items-center gap-3.5">
         <div class="w-11 h-14 rounded-xl bg-gradient-to-br from-white to-slate-100 dark:from-[#1e1d26] dark:to-[#131218] border border-slate-300 dark:border-white/15 flex items-center justify-center relative shadow-sm group p-1">
-       <img src="https://weihan5149-32.github.io/mixed-sand-tracker/標題261209.svg" alt="濁沙標準字" class="w-full h-full object-contain object-center dark:invert transition-transform duration-500 group-hover:scale-105" />
+          <img src="https://weihan5149-32.github.io/mixed-sand-tracker/標題261209.svg" alt="濁沙標準字" class="w-full h-full object-contain object-center dark:invert transition-transform duration-500 group-hover:scale-105" />
           <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-terracotta animate-ping"></span>
           <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-terracotta"></span>
         </div>
@@ -239,28 +201,26 @@
         </div>
       </div>
 
-      <!-- 右側操作工具列：主題切換 ＋ 永久鎖定資料庫雙向備份 ＋ 週報 ＋ 紀錄進度 -->
       <div class="flex flex-wrap items-center gap-2">
-        <!-- ☀️ 白晝純白 / 🌙 暗夜濁沙 即時切換按鈕 -->
-        <button id="themeToggleBtn" onclick="toggleThemeMode()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-white/10 dark:hover:bg-white/15 border border-amber-300 dark:border-white/15 text-xs sm:text-sm text-amber-900 dark:text-amber-300 font-bold flex items-center gap-1.5 shadow-2xs transition" title="一鍵切換「白晝純白高可視版」與「暗夜濁沙沉浸版」">
+        <button id="themeToggleBtn" onclick="toggleThemeMode()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-white/10 dark:hover:bg-white/15 border border-amber-300 dark:border-white/15 text-xs sm:text-sm text-amber-900 dark:text-amber-300 font-bold flex items-center gap-1.5 shadow-2xs transition">
           <span id="themeIcon">☀️</span>
           <span id="themeLabel">白晝純白</span>
         </button>
 
-        <button onclick="exportJSON()" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-300 dark:border-white/15 text-xs sm:text-sm text-slate-800 dark:text-gray-200 font-medium flex items-center gap-1.5 shadow-2xs transition" title="下載完整 JSON 備份檔，未來換電腦或改版可 100% 還原">
+        <button onclick="exportJSON()" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-300 dark:border-white/15 text-xs sm:text-sm text-slate-800 dark:text-gray-200 font-medium flex items-center gap-1.5 shadow-2xs transition">
           <span>📥</span>
           <span class="hidden sm:inline">備份進度檔</span>
           <span class="sm:hidden">備份</span>
         </button>
 
-        <label class="cursor-pointer px-3 py-2 rounded-xl bg-white hover:bg-slate-100 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-300 dark:border-white/15 text-xs sm:text-sm text-slate-800 dark:text-gray-200 font-medium flex items-center gap-1.5 shadow-2xs transition" title="從先前匯出的 .json 檔案無損還原所有足跡與自訂按鈕">
+        <label class="cursor-pointer px-3 py-2 rounded-xl bg-white hover:bg-slate-100 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-300 dark:border-white/15 text-xs sm:text-sm text-slate-800 dark:text-gray-200 font-medium flex items-center gap-1.5 shadow-2xs transition">
           <span>📤</span>
           <span class="hidden sm:inline">匯入還原</span>
           <span class="sm:hidden">還原</span>
           <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importJSON(event)" />
         </label>
 
-        <button onclick="exportWeeklyMarkdown()" class="px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-500/15 dark:hover:bg-teal-500/25 border border-teal-300 dark:border-teal-500/30 text-xs sm:text-sm text-teal-800 dark:text-teal-300 font-medium flex items-center gap-1.5 shadow-2xs transition" title="產生可直接貼給指導老師或簡報的進度週報">
+        <button onclick="exportWeeklyMarkdown()" class="px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-500/15 dark:hover:bg-teal-500/25 border border-teal-300 dark:border-teal-500/30 text-xs sm:text-sm text-teal-800 dark:text-teal-300 font-medium flex items-center gap-1.5 shadow-2xs transition">
           <svg class="w-4 h-4 text-teal-700 dark:text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           <span class="hidden sm:inline">匯出週報</span>
         </button>
@@ -276,37 +236,31 @@
   <!-- 主內容區 -->
   <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 pb-24">
 
-    <!-- 首頁 Hero 主視覺區：去背上色完稿版（標題1210透明.png）與雙模式自適應琉璃襯底、同心圓動態光暈 -->
+    <!-- 首頁 Hero 主視覺區 -->
     <section class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-slate-200/90 dark:border-white/15">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        <!-- 左側：上色完稿版《濁沙》標準字展示框（雙模式自適應琉璃襯底 ＋ 同心圓動態光暈） -->
         <div class="lg:col-span-5 flex items-center justify-center">
           <div id="heroTitleArtBox" class="relative w-full max-w-[300px] sm:max-w-[330px] aspect-[3/4] rounded-2xl bg-gradient-to-b from-slate-900/95 via-[#14131c]/95 to-slate-950/95 dark:from-white/[0.06] dark:via-[#14131c]/90 dark:to-black/95 backdrop-blur-xl border border-slate-300/80 dark:border-white/15 shadow-2xl flex items-center justify-center p-5 overflow-hidden group">
-            <!-- 同心圓動態光暈 -->
             <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-65" viewBox="0 0 400 400" fill="none">
               <circle cx="200" cy="200" r="115" stroke="rgba(217, 83, 56, 0.38)" stroke-width="1" stroke-dasharray="10 6" style="animation: spinSlow 45s linear infinite; transform-origin: 200px 200px;" />
               <circle cx="200" cy="200" r="152" stroke="rgba(245, 158, 11, 0.28)" stroke-width="0.9" stroke-dasharray="4 8" style="animation: spinReverseSlow 65s linear infinite; transform-origin: 200px 200px;" />
               <circle cx="200" cy="200" r="182" stroke="rgba(255, 255, 255, 0.14)" stroke-width="0.8" />
             </svg>
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(217,83,56,0.28)_0%,rgba(245,158,11,0.08)_45%,transparent_75%)] pointer-events-none"></div>
-            <img id="heroColoredTitleImg" src="https://weihan5149-32.github.io/mixed-sand-tracker/%E6%A8%99%E9%A1%8C1210%E9%80%8F%E6%98%8E.png" data-fallback-src="標題1210透明.png" alt="《濁沙》Mixed Sand 上色完稿標準字" class="relative z-10 max-h-full max-w-full object-contain drop-shadow-[0_6px_24px_rgba(0,0,0,0.75)] transition-transform duration-500 group-hover:scale-[1.03]" onerror="handleHeroImgError(this)" />
+            <img id="heroColoredTitleImg" src="https://weihan5149-32.github.io/mixed-sand-tracker/%E6%A8%99%E9%A1%8C1210%E9%80%8F%E6%98%8E.png" alt="《濁沙》Mixed Sand 上色完稿標準字" class="relative z-10 max-h-full max-w-full object-contain drop-shadow-[0_6px_24px_rgba(0,0,0,0.75)] transition-transform duration-500 group-hover:scale-[1.03]" onerror="handleHeroImgError(this)" />
           </div>
         </div>
 
-        <!-- 右側：作品世界觀核心標語與標準字設計演進導覽 -->
         <div class="lg:col-span-7 space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 dark:bg-orange-500/15 border border-orange-300 dark:border-orange-500/30 text-xs font-bold text-orange-800 dark:text-orange-300">
             <span>⏳ 畢業專題製作總覽 · 視覺標準字完稿</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-black tracking-wide text-slate-900 dark:text-gray-100 leading-snug">
             「染上色彩，你與我。」
           </h2>
-
           <p class="text-xs sm:text-sm text-slate-600 dark:text-gray-300 leading-relaxed">
             本儀表板追蹤專題進度<strong class="text-slate-900 dark:text-white">漫畫正篇（3 話）</strong>、<strong class="text-slate-900 dark:text-white">世界觀設定集（30 頁）</strong>、<strong class="text-slate-900 dark:text-white">角色與沙型怪物設計</strong>、<strong class="text-slate-900 dark:text-white">劇本分鏡</strong>，<strong class="text-slate-900 dark:text-white">主視覺標準字</strong>歷經手繪草圖、向量修邊與陳志隆老師和黃懷德老師建議後，於 12/07 完成。
           </p>
-
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
             <div class="p-3 rounded-xl theme-inner-box border">
               <div class="text-[11px] font-bold text-terracotta">🎨 主視覺</div>
@@ -324,35 +278,28 @@
         </div>
       </div>
     </section>
-    <!-- 第一區：核心 KPI 數據總覽卡片 (4格) -->
+
+    <!-- 第一區：核心 KPI 數據總覽卡片 -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <!-- 卡片 1：整體畢製加權完成度 & 流沙沙漏 -->
       <div class="glass-card rounded-2xl p-5 flex items-center justify-between relative overflow-hidden">
-        <!-- 純粹 SVG 標題低透明度背景浮水印 -->
-       <img src="https://weihan5149-32.github.io/mixed-sand-tracker/標題261209.svg" alt="" class="absolute -right-2 -bottom-4 w-28 h-44 object-contain opacity-[0.06] dark:opacity-[0.08] dark:invert pointer-events-none select-none" />
+        <img src="https://weihan5149-32.github.io/mixed-sand-tracker/標題261209.svg" alt="" class="absolute -right-2 -bottom-4 w-28 h-44 object-contain opacity-[0.06] dark:opacity-[0.08] dark:invert pointer-events-none select-none" />
         <div class="z-10">
           <p class="text-xs font-semibold text-slate-600 dark:text-gray-400 flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-terracotta"></span> 畢製加權總進度
           </p>
           <div class="flex items-baseline gap-2 mt-1.5 flex-wrap">
-            <span id="overallPercentText" class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-gray-100">12.5%</span>
-           
+            <span id="overallPercentText" class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-gray-100">13.8%</span>
+            <span id="overallStatusTag" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-500/15 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-500/30">草圖定錨 · 邁向線稿</span>
           </div>
-         
         </div>
-        <!-- 動態流沙沙漏 SVG（隨白晝／暗夜主題同步轉換玻璃框與上層純白沙色） -->
         <div class="w-16 h-20 flex-shrink-0 flex items-center justify-center relative z-10">
           <svg viewBox="0 0 64 80" class="w-full h-full">
             <path id="hourglassBodyPath" d="M14 8 H50 L36 38 L50 72 H14 L28 38 Z" fill="#F1F5F9" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
             <line id="hourglassTopFrame" x1="10" y1="8" x2="54" y2="8" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
             <line x1="10" y1="72" x2="54" y2="72" stroke="#d95338" stroke-width="2.5" stroke-linecap="round"/>
-            <clipPath id="topSandClip">
-              <polygon points="16,10 48,10 33,37 31,37" />
-            </clipPath>
+            <clipPath id="topSandClip"><polygon points="16,10 48,10 33,37 31,37" /></clipPath>
             <rect id="topSandRect" x="14" y="10" width="36" height="27" fill="#CBD5E1" clip-path="url(#topSandClip)"/>
-            <clipPath id="bottomSandClip">
-              <polygon points="31,41 33,41 48,70 16,70" />
-            </clipPath>
+            <clipPath id="bottomSandClip"><polygon points="31,41 33,41 48,70 16,70" /></clipPath>
             <rect id="bottomSandRect" x="14" y="55" width="36" height="15" fill="url(#sandFillGrad)" clip-path="url(#bottomSandClip)"/>
             <line x1="32" y1="38" x2="32" y2="70" stroke="#d97706" stroke-width="1.3" stroke-dasharray="2 2"/>
             <defs>
@@ -365,7 +312,6 @@
         </div>
       </div>
 
-      <!-- 卡片 2：距離最終截稿倒數 (117.3 / 2028-03-31) -->
       <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <p class="text-xs font-semibold text-slate-600 dark:text-gray-400 flex items-center gap-1.5">
@@ -388,13 +334,12 @@
         </div>
       </div>
 
-      <!-- 卡片 3：累計投入總時數與紀錄數 -->
       <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <p class="text-xs font-semibold text-slate-600 dark:text-gray-400 flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-teal-600"></span> 累計投入時數
           </p>
-          <span id="totalLogsCountBadge" class="text-[11px] font-medium text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-500/15 border border-teal-200 dark:border-teal-500/30 px-2 py-0.5 rounded-md">0 筆足跡</span>
+          <span id="totalLogsCountBadge" class="text-[11px] font-medium text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-500/15 border border-teal-200 dark:border-teal-500/30 px-2 py-0.5 rounded-md">24 筆足跡</span>
         </div>
         <div class="mt-2 flex items-baseline gap-1.5">
           <span id="totalHoursText" class="text-3xl font-extrabold text-slate-900 dark:text-gray-100">0</span>
@@ -405,7 +350,6 @@
         </p>
       </div>
 
-      <!-- 卡片 4：創作足跡活躍度 -->
       <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <p class="text-xs font-semibold text-slate-600 dark:text-gray-400 flex items-center gap-1.5">
@@ -416,15 +360,12 @@
         <div class="mt-2 flex items-baseline gap-2">
           <span id="activeDaysText" class="text-3xl font-extrabold text-terracotta">0</span>
           <span class="text-sm font-medium text-slate-700 dark:text-gray-300">個創作日</span>
-         
         </div>
-       
       </div>
     </section>
 
-    <!-- 第二區：五大核心產出模組進度（含製作工序管線） & 能力分布雷達圖 -->
+    <!-- 第二區：五大核心產出模組進度 & 能力分布雷達圖 -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- 左側：五大畢製模組進度條與工序管線 (佔 7 欄) -->
       <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
@@ -439,11 +380,9 @@
             顯示全部模組 ✕
           </button>
         </div>
-
         <div id="modulesContainer" class="space-y-3.5"></div>
       </div>
 
-      <!-- 右側：製作能量雷達圖 & 里程碑節點 (佔 5 欄) -->
       <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-2">
@@ -455,7 +394,6 @@
           </div>
         </div>
 
-        <!-- 關鍵里程碑進度條 -->
         <div class="mt-4 pt-4 border-t border-slate-200 dark:border-white/10">
           <div class="flex items-center justify-between text-xs text-slate-600 dark:text-gray-400 mb-2.5">
             <span class="font-semibold text-slate-900 dark:text-gray-100">關鍵審查與工序節點</span>
@@ -483,7 +421,7 @@
       </div>
     </section>
 
-    <!-- 第三區：「流沙染色」每日創作熱力圖（含翡翠綠審查與節點標記） -->
+    <!-- 第三區：「流沙染色」每日創作熱力圖 -->
     <section class="glass-card rounded-2xl p-5 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
@@ -499,11 +437,11 @@
         <div class="flex flex-wrap items-center gap-3 bg-slate-50 dark:bg-white/5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10">
           <div class="flex items-center gap-1.5 text-xs text-slate-700 dark:text-gray-300">
             <span>純白</span>
-            <span class="w-3.5 h-3.5 rounded-sm bg-[#F1F5F9] dark:bg-[#1f1e28] border border-slate-300 dark:border-white/15 inline-block" title="0 小時"></span>
-            <span class="w-3.5 h-3.5 rounded-sm bg-[#FCD34D] border border-amber-400 inline-block" title="0.5 - 2.5 小時"></span>
-            <span class="w-3.5 h-3.5 rounded-sm bg-[#F59E0B] border border-amber-600 inline-block" title="2.5 - 4 小時"></span>
-            <span class="w-3.5 h-3.5 rounded-sm bg-[#EA580C] border border-orange-700 inline-block" title="4 - 5.5 小時"></span>
-            <span class="w-3.5 h-3.5 rounded-sm bg-[#DC2626] border border-red-800 inline-block" title="5.5 小時以上衝刺/提報"></span>
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#F1F5F9] dark:bg-[#1f1e28] border border-slate-300 dark:border-white/15 inline-block"></span>
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#FCD34D] border border-amber-400 inline-block"></span>
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#F59E0B] border border-amber-600 inline-block"></span>
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#EA580C] border border-orange-700 inline-block"></span>
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#DC2626] border border-red-800 inline-block"></span>
             <span>濃濁</span>
           </div>
           <span class="text-slate-300 dark:text-white/15">|</span>
@@ -516,23 +454,18 @@
         </div>
       </div>
 
-      <!-- 熱力圖網格容器 -->
       <div class="overflow-x-auto pb-2">
         <div id="heatmapWrapper" class="min-w-[740px]">
           <div id="heatmapMonthsRow" class="flex text-[11px] text-slate-600 dark:text-gray-400 mb-1.5 pl-8"></div>
           <div class="flex gap-1.5">
             <div class="flex flex-col justify-between text-[10px] font-medium text-slate-500 dark:text-gray-400 py-0.5 pr-1 select-none">
-              <span>一</span>
-              <span>三</span>
-              <span>五</span>
-              <span>日</span>
+              <span>一</span><span>三</span><span>五</span><span>日</span>
             </div>
             <div id="heatmapGrid" class="grid grid-flow-col grid-rows-7 gap-1.5 flex-1"></div>
           </div>
         </div>
       </div>
 
-      <!-- 選取日期的即時預覽條 -->
       <div id="selectedDayBanner" class="mt-4 pt-3.5 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 text-xs sm:text-sm">
           <span class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-500/15 border border-amber-300 dark:border-amber-500/30 text-amber-900 dark:text-amber-300 font-semibold font-mono" id="selectedDateDisplay">全部月份 (2026-09 ~ 12)</span>
@@ -549,7 +482,7 @@
       </div>
     </section>
 
-    <!-- 第四區：依月份分類摺疊 ＋ 點擊展開單日詳情的創作足跡時間軸 -->
+    <!-- 第四區：依月份分類摺疊時間軸 -->
     <section id="timelineSection" class="glass-card rounded-2xl p-5 sm:p-6">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
         <div>
@@ -560,22 +493,16 @@
           <p class="text-xs text-slate-600 dark:text-gray-400 mt-0.5">點擊「月份列」可展開／收合該月清單；點擊任一「日期卡片」可展開檢視當天完整筆記、附圖燈箱與編輯選項</p>
         </div>
 
-        <!-- 搜尋、篩選與「🏆 僅看審查與關鍵節點」控制列 -->
         <div class="flex flex-wrap items-center gap-2">
-          <!-- 🏆 僅看審查與關鍵節點 切換開關 -->
           <button type="button" id="milestoneFilterBtn" onclick="toggleMilestoneOnlyFilter()" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-slate-800 dark:text-gray-200 hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-500/15">
             <span>🏆</span>
             <span>僅看審查與關鍵節點</span>
           </button>
 
           <div class="flex items-center bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl p-0.5">
-            <button type="button" onclick="expandAllMonths()" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition">
-              全部展開
-            </button>
+            <button type="button" onclick="expandAllMonths()" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition">全部展開</button>
             <span class="text-slate-300 dark:text-white/15 text-xs">|</span>
-            <button type="button" onclick="collapseAllMonths()" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition">
-              全部收合
-            </button>
+            <button type="button" onclick="collapseAllMonths()" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition">全部收合</button>
           </div>
 
           <div class="relative flex-1 sm:flex-initial">
@@ -605,11 +532,10 @@
         </div>
       </div>
 
-      <!-- 月份手風琴列表容器 -->
       <div id="timelineContainer" class="space-y-3.5"></div>
     </section>
 
-    <!-- 頁尾專題落款與純粹向量 SVG 識別標誌 -->
+    <!-- 頁尾專題落款 -->
     <footer class="glass-card rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-200 dark:border-white/10">
       <div class="flex items-center gap-3.5">
         <div class="w-9 h-12 flex items-center justify-center text-slate-900 dark:text-gray-100">
@@ -622,18 +548,17 @@
       </div>
       <div class="text-[11px] text-slate-500 dark:text-gray-400 text-center sm:text-right">
         <p>純粹向量標準字隨白晝／暗夜模式無損切換</p>
-        <p class="mt-0.5">資料永久鎖定儲存鍵值：<code class="font-mono text-slate-700 dark:text-gray-300">dakusa_tracker_store_v6</code></p>
+        <p class="mt-0.5">資料永久鎖定儲存鍵值：<code class="font-mono text-slate-700 dark:text-gray-300">dakusa_tracker_store_v7</code></p>
       </div>
     </footer>
 
   </main>
 
-  <!-- 手機版右下角懸浮新增按鈕 -->
   <button onclick="openEntryDrawer()" class="sm:hidden fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-gradient-to-r from-[#d95338] to-[#c2410c] text-white shadow-xl shadow-orange-600/30 flex items-center justify-center active:scale-90 transition" aria-label="新增今日進度">
     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 4v16m8-8H4"/></svg>
   </button>
 
-  <!-- 側邊抽屜：新增 / 編輯每日畢製進度表單（雙主題自適應高可視性設計 + 雙軌圖片上傳） -->
+  <!-- 側邊抽屜 -->
   <div id="drawerBackdrop" onclick="closeEntryDrawer()" class="fixed inset-0 bg-slate-900/45 dark:bg-black/75 backdrop-blur-xs z-40 hidden transition-opacity"></div>
   <aside id="entryDrawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-white dark:bg-[#141319] border-l border-slate-200 dark:border-white/15 z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl">
     <div class="px-6 py-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between bg-slate-50 dark:bg-[#191820]">
@@ -642,7 +567,7 @@
           <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
           <span>紀錄今日畢製進度</span>
         </h3>
-        <p class="text-xs text-slate-600 dark:text-gray-400 mt-0.5">支援直接按 Ctrl+V 貼上截圖 · 永久鎖定儲存於本機資料庫（dakusa_tracker_store_v6）</p>
+        <p class="text-xs text-slate-600 dark:text-gray-400 mt-0.5">支援直接按 Ctrl+V 貼上截圖 · 永久鎖定儲存於本機資料庫</p>
       </div>
       <button onclick="closeEntryDrawer()" class="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-white/10 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -676,7 +601,6 @@
         <input type="hidden" id="entryModule" value="comic" />
       </div>
 
-      <!-- 當前製作工序階段選擇按鈕 -->
       <div>
         <div class="flex items-center justify-between mb-1.5">
           <label class="block text-xs font-semibold text-slate-800 dark:text-gray-200">當前製作工序（選取「老師審閱/推敲」或「最終完稿」熱力圖會亮綠燈） *</label>
@@ -694,7 +618,6 @@
           <input type="range" id="entryProgressDelta" min="0" max="15" step="1" value="2" oninput="document.getElementById('progressDeltaPreview').textContent = '+' + this.value + '%'" class="flex-1" />
           <input type="text" id="entryOutputMetric" placeholder="例：第1話線稿 3 頁" class="w-40 px-3 py-1.5 rounded-lg theme-input border text-xs placeholder-slate-400 focus:outline-none focus:border-amber-600" />
         </div>
-        <!-- 快速產出常用語按鈕 -->
         <div class="flex flex-wrap items-center gap-1.5 pt-1">
           <span class="text-[11px] font-medium text-slate-500 dark:text-gray-400">快填產出：</span>
           <button type="button" onclick="appendQuickMetric('線稿精修 2P')" class="px-2 py-0.5 rounded bg-white hover:bg-slate-100 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-300 dark:border-white/10 text-[11px] text-slate-700 dark:text-gray-300 transition">+ 線稿精修 2P</button>
@@ -704,7 +627,6 @@
         </div>
       </div>
 
-      <!-- 今日創作狀態（支援即時新增自訂按鈕與刪除） -->
       <div>
         <div class="flex items-center justify-between mb-1.5">
           <label class="block text-xs font-semibold text-slate-800 dark:text-gray-200">今日創作狀態（可隨時新增專屬狀態按鈕）</label>
@@ -713,23 +635,14 @@
           </button>
         </div>
 
-        <!-- 即時新增自訂狀態按鈕輸入列 -->
         <div id="customMoodCreator" class="hidden mb-2.5 p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/30 flex items-center gap-2">
           <select id="newMoodEmoji" class="px-2 py-1.5 rounded-lg theme-input border text-xs focus:outline-none">
-            <option value="🔄">🔄</option>
-            <option value="🖋️">🖋️</option>
-            <option value="🎨">🎨</option>
-            <option value="💬">💬</option>
-            <option value="📐">📐</option>
-            <option value="🧠">🧠</option>
-            <option value="🔥">🔥</option>
-            <option value="😵">😵</option>
-            <option value="✨">✨</option>
+            <option value="🔄">🔄</option><option value="🖋️">🖋️</option><option value="🎨">🎨</option>
+            <option value="💬">💬</option><option value="📐">📐</option><option value="🧠">🧠</option>
+            <option value="🔥">🔥</option><option value="😵">😵</option><option value="✨">✨</option>
           </select>
           <input type="text" id="newMoodText" maxlength="12" placeholder="輸入自訂狀態（例：反覆推敲重畫）" class="flex-1 px-2.5 py-1.5 rounded-lg theme-input border text-xs placeholder-slate-400 focus:outline-none focus:border-amber-600" onkeydown="if(event.key==='Enter'){event.preventDefault(); addCustomMoodTag();}" />
-          <button type="button" onclick="addCustomMoodTag()" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-semibold text-xs hover:bg-amber-700 transition">
-            加入
-          </button>
+          <button type="button" onclick="addCustomMoodTag()" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-semibold text-xs hover:bg-amber-700 transition">加入</button>
         </div>
 
         <div class="flex flex-wrap gap-2" id="moodTagsGroup"></div>
@@ -749,7 +662,6 @@
         <textarea id="entryNotes" rows="3" placeholder="記錄今天具體畫了哪些細節、老師給了什麼修改建議、或是卡關突破的心得..." class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm placeholder-slate-400 focus:outline-none focus:border-terracotta leading-relaxed"></textarea>
       </div>
 
-      <!-- 雙軌圖片上傳區塊（電腦選檔 / Ctrl+V 貼上截圖自動壓縮 ＋ 外部網址 / GitHub 路徑） -->
       <div class="p-4 rounded-xl theme-inner-box border space-y-3">
         <div class="flex items-center justify-between">
           <label class="text-xs font-semibold text-slate-800 dark:text-gray-200 flex items-center gap-1.5">
@@ -758,52 +670,41 @@
           <span id="storageQuotaHint" class="text-[11px] font-medium text-slate-500 dark:text-gray-400">本機圖庫已用 0 KB (0%)</span>
         </div>
 
-        <!-- 軌道一：本機選檔 / 拖曳 / 直接按 Ctrl+V 貼上截圖 -->
         <div id="imageDropZone" onclick="document.getElementById('entryImageFile').click()" class="border-2 border-dashed border-slate-300 dark:border-white/20 hover:border-terracotta dark:hover:border-terracotta rounded-xl p-3.5 text-center transition cursor-pointer bg-white/80 dark:bg-black/20">
           <input type="file" id="entryImageFile" accept="image/*" class="hidden" onchange="handleImageFileSelect(event)" />
           <p class="text-xs font-bold text-slate-800 dark:text-gray-200">📁 點擊選擇電腦圖片，或直接按 <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-white/15 text-[11px] font-mono">Ctrl + V</kbd> 貼上截圖</p>
           <p class="text-[11px] text-slate-500 dark:text-gray-400 mt-1">自動等比例壓縮（最長邊 960px）存入資料庫，並隨 JSON 備份檔一併打包</p>
         </div>
 
-        <!-- 軌道二：外部圖床網址 或 GitHub 相對路徑 -->
         <div>
           <input type="text" id="entryImageUrl" oninput="updateImagePreviewFromInput()" placeholder="或貼上外部圖片網址 / GitHub 相對路徑（如 images/1207_logo.jpg）" class="w-full px-3.5 py-2 rounded-xl theme-input border text-xs placeholder-slate-400 focus:outline-none focus:border-terracotta" />
         </div>
 
-        <!-- 表單內即時圖片預覽與移除按鈕 -->
         <div id="imagePreviewBox" class="hidden relative rounded-xl overflow-hidden border border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-black/40 p-1.5">
           <img id="entryImagePreview" src="" alt="進度圖片預覽" class="max-h-44 w-full object-contain mx-auto rounded-lg" />
-          <button type="button" onclick="clearEntryImage()" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-900/85 hover:bg-terracotta text-white text-xs font-semibold shadow transition">
-            ✕ 移除圖片
-          </button>
+          <button type="button" onclick="clearEntryImage()" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-900/85 hover:bg-terracotta text-white text-xs font-semibold shadow transition">✕ 移除圖片</button>
         </div>
       </div>
     </form>
 
     <div class="px-6 py-4 border-t border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#191820] flex items-center justify-end gap-3">
-      <button type="button" onclick="closeEntryDrawer()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-300 dark:border-white/10 text-xs sm:text-sm font-medium text-slate-700 dark:text-gray-300 transition">
-        取消
-      </button>
-      <button type="submit" form="progressForm" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#d95338] to-[#c2410c] hover:brightness-110 text-white font-semibold text-xs sm:text-sm shadow-md shadow-orange-600/20 transition">
-        儲存並染色沙漏
-      </button>
+      <button type="button" onclick="closeEntryDrawer()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-300 dark:border-white/10 text-xs sm:text-sm font-medium text-slate-700 dark:text-gray-300 transition">取消</button>
+      <button type="submit" form="progressForm" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#d95338] to-[#c2410c] hover:brightness-110 text-white font-semibold text-xs sm:text-sm shadow-md shadow-orange-600/20 transition">儲存並染色沙漏</button>
     </div>
   </aside>
 
-  <!-- 全螢幕大圖燈箱預覽 Modal -->
+  <!-- 全螢幕大圖燈箱 -->
   <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 bg-slate-950/88 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 cursor-zoom-out">
     <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center" onclick="event.stopPropagation()">
       <img id="lightboxImg" src="" alt="進度附圖大圖預覽" class="max-h-[80vh] max-w-full rounded-2xl shadow-2xl border border-white/20 object-contain bg-black/50" />
       <div class="mt-3.5 flex flex-wrap items-center justify-center gap-3">
         <span id="lightboxCaption" class="text-xs sm:text-sm font-semibold text-white bg-black/65 border border-white/15 px-4 py-1.5 rounded-full"></span>
-        <button type="button" onclick="closeLightbox()" class="px-4 py-1.5 rounded-full bg-white text-slate-900 text-xs font-bold hover:bg-terracotta hover:text-white transition shadow">
-          關閉燈箱 ✕
-        </button>
+        <button type="button" onclick="closeLightbox()" class="px-4 py-1.5 rounded-full bg-white text-slate-900 text-xs font-bold hover:bg-terracotta hover:text-white transition shadow">關閉燈箱 ✕</button>
       </div>
     </div>
   </div>
 
-  <!-- 週報匯出預覽 Modal -->
+  <!-- 週報匯出 Modal -->
   <div id="weeklyModal" class="fixed inset-0 bg-slate-900/50 dark:bg-black/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#16151c] rounded-2xl max-w-xl w-full p-6 border border-slate-200 dark:border-white/15 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -816,27 +717,21 @@
       <textarea id="weeklyMarkdownText" rows="12" readonly class="w-full p-3.5 rounded-xl theme-input border text-xs font-mono focus:outline-none leading-relaxed"></textarea>
       <div class="flex justify-end gap-2.5">
         <button onclick="closeWeeklyModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-xs font-medium text-slate-700 dark:text-gray-300">關閉</button>
-        <button onclick="copyWeeklyMarkdown()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs flex items-center gap-1.5">
-          <span>複製 Markdown 週報</span>
-        </button>
+        <button onclick="copyWeeklyMarkdown()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs flex items-center gap-1.5">複製 Markdown 週報</button>
       </div>
     </div>
   </div>
 
-  <!-- 熱力圖浮動 Tooltip -->
   <div id="heatTooltip" class="fixed pointer-events-none z-50 hidden px-3 py-2 rounded-xl bg-white/98 dark:bg-slate-900/95 border border-slate-300 dark:border-white/15 shadow-xl text-xs max-w-xs backdrop-blur-md">
     <div id="tooltipDate" class="font-mono text-slate-900 dark:text-amber-300 font-bold"></div>
     <div id="tooltipInfo" class="text-slate-700 dark:text-gray-200 mt-0.5"></div>
   </div>
 
   <script>
-    // ==========================================
-    // 1. 永久鎖定資料庫鍵值（dakusa_tracker_store_v6 完全相容）與主題鍵值
-    // ==========================================
-    const STORAGE_STORE_KEY_V6 = 'dakusa_tracker_store_v6';
+    // 升級為 v7 資料庫鍵值，讓打開網頁的第一秒直接載入你 12/12 最新 24 筆完整紀錄（含吉祥物線稿附圖）
+    const STORAGE_STORE_KEY_V7 = 'dakusa_tracker_store_v7';
     const STORAGE_THEME_KEY = 'dakusa_tracker_theme_mode';
 
-    // 網站預設上色主視覺圖片路徑（優先使用同目錄相對路徑 標題1210透明.png，若失敗自動備援 GitHub Pages 網址）
     const HERO_PRIMARY_IMG = '標題1210透明.png';
     const HERO_GITHUB_IMG = 'https://weihan5149-32.github.io/mixed-sand-tracker/%E6%A8%99%E9%A1%8C1210%E9%80%8F%E6%98%8E.png';
 
@@ -847,7 +742,6 @@
       }
     }
 
-    // 製作工序階段定義（草圖僅佔 0~10%，其餘 90% 為線稿/色稿/細化/排版/審閱）
     const PIPELINE_STAGES = [
       { id: '草圖階段', label: '✏️ 草圖階段 (0~10%)', maxHint: '10%', color: '#64748B' },
       { id: '線稿描線', label: '🖋️ 線稿描線 (11~35%)', maxHint: '35%', color: '#0d9488' },
@@ -858,84 +752,55 @@
       { id: '最終完稿', label: '🏆 最終完稿 (100%)', maxHint: '100%', color: '#10b981' }
     ];
 
-    // 五大核心產出模組（標準字總權重 5%；草圖階段約 10%）
     const DEFAULT_MODULES = [
-      {
-        id: 'comic',
-        name: '漫畫正篇（目標 3 話）',
-        targetText: '核心大宗：分鏡草圖起步(5%) → 後續需完成線稿、黑白網點/色稿、細化與跨頁排版',
-        percent: 5,
-        currentStage: '草圖階段',
-        color: '#d95338',
-        weight: 0.50 // 佔整體畢製總進度 50%
-      },
-      {
-        id: 'artbook',
-        name: '世界觀設定集（目標 30 頁）',
-        targetText: '場景草圖約 10% 完成 → 後續需進行線稿、上色氛圍、文字編排與 30P 印刷排版',
-        percent: 10,
-        currentStage: '草圖階段',
-        color: '#d97706',
-        weight: 0.20 // 佔整體畢製總進度 20%
-      },
-      {
-        id: 'character',
-        name: '角色與雙重沙型怪物設計',
-        targetText: '草圖階段完成 (10%) → 後續尚有正三視圖線稿、色稿配色、材質細化與老師審閱修改',
-        percent: 10,
-        currentStage: '線稿描線',
-        color: '#0d9488',
-        weight: 0.15 // 佔整體畢製總進度 15%
-      },
-      {
-        id: 'script',
-        name: '劇本與分鏡腳本',
-        targetText: '三話主線大綱與序章分鏡完成 (25%) → 隨指導老師討論反覆推敲台詞與節奏',
-        percent: 25,
-        currentStage: '老師審閱/推敲',
-        color: '#7c3aed',
-        weight: 0.10 // 佔整體畢製總進度 10%
-      },
-      {
-        id: 'visual',
-        name: '視覺與標準字設計',
-        targetText: '《濁沙》主視覺標準字歷經草圖→向量→漩渦減法→12/07 斑駁完稿 (佔總進度上限 5%)',
-        percent: 100,
-        currentStage: '最終完稿',
-        color: '#1E293B',
-        weight: 0.05 // 佔整體畢製總進度上限 5%
-      }
+      { id: 'comic', name: '漫畫正篇（目標 3 話）', targetText: '核心大宗：分鏡草圖起步(5%) → 後續需完成線稿、黑白網點/色稿、細化與跨頁排版', percent: 7, currentStage: '草圖階段', color: '#d95338', weight: 0.5 },
+      { id: 'artbook', name: '世界觀設定集（目標 30 頁）', targetText: '場景草圖約 10% 完成 → 後續需進行線稿、上色氛圍、文字編排與 30P 印刷排版', percent: 10, currentStage: '草圖階段', color: '#d97706', weight: 0.2 },
+      { id: 'character', name: '角色與雙重沙型怪物設計', targetText: '草圖階段完成 (10%) → 後續尚有正三視圖線稿、色稿配色、材質細化與老師審閱修改', percent: 12, currentStage: '線稿描線', color: '#0d9488', weight: 0.15 },
+      { id: 'script', name: '劇本與分鏡腳本', targetText: '三話主線大綱與序章分鏡完成 (25%) → 隨指導老師討論反覆推敲台詞與節奏', percent: 25, currentStage: '老師審閱/推敲', color: '#7c3aed', weight: 0.1 },
+      { id: 'visual', name: '視覺與標準字設計', targetText: '《濁沙》主視覺標準字歷經草圖→向量→漩渦減法→12/07 斑駁完稿 (佔總進度上限 5%)', percent: 100, currentStage: '最終完稿', color: '#1E293B', weight: 0.05 }
     ];
 
     const DEFAULT_MOOD_TAGS = [
-      '🖋️ 線稿推進',
-      '💬 老師審閱推敲',
-      '🔄 反覆修改重畫',
-      '📐 草圖定錨',
-      '🎨 色稿/質感測試',
-      '🔥 爆肝衝刺',
-      '🏆 階段里程碑'
+      '🖋️ 線稿推進', '💬 老師審閱推敲', '🔄 反覆修改重畫', '📐 草圖定錨',
+      '🎨 色稿/質感測試', '🔥 爆肝衝刺', '🏆 階段里程碑', '🔄 設立自我監督網站'
     ];
 
-    // 判斷該筆紀錄是否屬於「審查與關鍵節點」（熱力圖翡翠綠高亮 ＋ 一鍵篩選依據）
     function isMilestoneLog(log) {
       if (!log) return false;
       const stage = log.stage || '';
       const mood = log.mood || '';
       const title = log.title || '';
-      return (
-        stage === '老師審閱/推敲' ||
-        stage === '最終完稿' ||
-        mood.includes('老師審閱') ||
-        mood.includes('里程碑') ||
-        title.includes('期中審查')
-      );
+      return stage === '老師審閱/推敲' || stage === '最終完稿' || mood.includes('老師審閱') || mood.includes('里程碑') || title.includes('期中審查');
     }
 
-    // 完整內建 2026 年 9 月 ～ 12 月真實創作歷程（22 筆完整保留）
     function createFullTimelineLogs() {
       return [
-        // --- 12 月 ---
+        {
+          id: 'log_1797081408351',
+          date: '2026-12-12',
+          module: 'character',
+          stage: '線稿描線',
+          hours: 4,
+          progressDelta: 2,
+          outputMetric: '',
+          mood: '🖋️ 線稿推進',
+          title: '吉祥物完成線稿',
+          notes: '因為不需太多裝飾，只考慮功能性，因此將記錄這身分簡化到只有眼睛、手，工具有只有紙跟筆，因為這個生物是由紙張產生的，所以交通工具是紙船，同時也符合在水上漂流的環境特性。',
+          imageUrl: 'data:image/jpeg;base64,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MLTkggHg944b2RjofH7NB0EGmqWODO8Y7dUsOXHmcPbGCc9eclBn3r3cxhsbLPAR855bNU9+AMxsI5g5kB6wFs0dloqObxkRumqsEGpncZJcHmA4/Nbnjutw0dQC1vKF8QLqyyXelYOTuhbPn2QuefyRuq7V/KvqqYfaqqOaBv4vYAgl0UO7WWmmnDtQ2hp7DWRg9vatukvlqrzikudFUk/zU7X/wBxQbqJzRAREQEREBERAREJDQXOIAHEk9SDHU1MFFTS1VTNHBBCwySSyODWsaBkuJPAAAZyoahpZ77Wx3a4QyQ0sLt6go5WlrhzHTyNPEPIPmtPFgPHDiQ3hSB2qaqK4Sg/I8DxJRxHlVvHFs7h1tB4xjlkB/E7hbYEBERAREQEREBERAREQEREBERAREQVXZp9HKz78vP6nUq1Kq7NPo5Wffl5/U6lWpAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQFrVVsoa4Yq6KmqBxGJYmu58+YWyiCHOjNMudvHTtnLj1mijz/wrkdK2kAiGCalB6qSolg/9Nw7VLIgiG6YpYsmCtu8T/tG4zyY9j3OHX2ILJcGuLhqe7Hsa6Kl3fyhB/NS6IIg0eomHEV5tzmjrmtznOPtbM0fkhfqWAYENorj9oyyU35bsn96l0QRHyhfIRmoscMvdR1oef8AzGxj8+z2BfawcZNN3eNo5u3qd2PY2Un8ApdEEOdVULeDqW8NcOY+Sqo49ojIPsWGQO1VL0D4aiKzR/x7J4XxOrHfzZa4B3RD63Dz/m8W7wdPIgIiICIiAiIgIiICIiAiIgIiICIiAiIgquzT6OVn35ef1OpVqVV2afRys+/Lz+p1KtSAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgquzT6OVn35ef1OpVqVV2afRys+/Lz+p1KtSAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgquzT6OVn35ef1OpVqVV2afRys+/Lz+p1KtSAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgquzT6OVn35ef1OpVqREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERB/9k="
+        },
+        {
+          id: 'log_1796988665213',
+          date: '2026-12-11',
+          module: 'visual',
+          stage: '草圖階段',
+          hours: 5,
+          progressDelta: 0,
+          outputMetric: '',
+          mood: '🔄 設立自我監督網站',
+          title: '完成進度網站基礎設定',
+          notes: '',
+          imageUrl: ''
+        },
         {
           id: 'log_2026_12_10',
           date: '2026-12-10',
@@ -975,8 +840,6 @@
           notes: '• 消除草稿毛躁雜點，圓滑化漩渦貝茲曲線並銳化羽尾與尖刺收尾\n• 確保轉向量後節點精簡，為後續紋理上色與細化打好基礎',
           imageUrl: ''
         },
-
-        // --- 11 月 ---
         {
           id: 'log_2026_11_27',
           date: '2026-11-27',
@@ -1042,8 +905,6 @@
           notes: '• 針對單人製作三話漫畫＋30頁設定集的工作量，訂定「草圖(10%) → 線稿 → 色稿/網點 → 細化 → 排版」的階段檢核標準\n• 啟動標題標準字第二階段重構計畫',
           imageUrl: ''
         },
-
-        // --- 10 月 ---
         {
           id: 'log_2026_10_28',
           date: '2026-10-28',
@@ -1161,8 +1022,6 @@
           notes: '• 提升每日繪圖時數，集中攻克第一話核心事件發生地——台北街頭受襲後的破碎建築與沙化異象草圖\n• 同步建立期中簡報視覺版型',
           imageUrl: ''
         },
-
-        // --- 9 月 ---
         {
           id: 'log_2026_09_28',
           date: '2026-09-28',
@@ -1231,9 +1090,8 @@
       ];
     }
 
-    // 應用程式狀態
     let appState = {
-      theme: 'light', // 預設 ☀️ 白晝純白高可視版
+      theme: 'light',
       modules: [],
       logs: [],
       moodTags: [],
@@ -1242,14 +1100,11 @@
       selectedDateFilter: null,
       milestoneOnly: false,
       expandedMonths: new Set(['2026-12']),
-      expandedLogIds: new Set()
+      expandedLogIds: new Set(['log_1797081408351'])
     };
 
     let radarChartInstance = null;
 
-    // ==========================================
-    // 2. 白晝 / 暗夜雙主題切換與持久化記憶
-    // ==========================================
     function loadTheme() {
       try {
         const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
@@ -1262,9 +1117,7 @@
 
     function toggleThemeMode() {
       appState.theme = (appState.theme === 'light') ? 'dark' : 'light';
-      try {
-        localStorage.setItem(STORAGE_THEME_KEY, appState.theme);
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_THEME_KEY, appState.theme); } catch (e) {}
       applyThemeClass();
       renderModules();
       renderRadarChart();
@@ -1286,10 +1139,7 @@
         if (iconEl) iconEl.textContent = '🌙';
         if (labelEl) labelEl.textContent = '暗夜濁沙';
         if (topFrame) topFrame.setAttribute('stroke', '#F3F4F6');
-        if (bodyPath) {
-          bodyPath.setAttribute('fill', 'rgba(255,255,255,0.05)');
-          bodyPath.setAttribute('stroke', '#9CA3AF');
-        }
+        if (bodyPath) { bodyPath.setAttribute('fill', 'rgba(255,255,255,0.05)'); bodyPath.setAttribute('stroke', '#9CA3AF'); }
         if (topSand) topSand.setAttribute('fill', '#F3F4F6');
       } else {
         htmlEl.classList.remove('dark');
@@ -1297,54 +1147,36 @@
         if (iconEl) iconEl.textContent = '☀️';
         if (labelEl) labelEl.textContent = '白晝純白';
         if (topFrame) topFrame.setAttribute('stroke', '#1E293B');
-        if (bodyPath) {
-          bodyPath.setAttribute('fill', '#F1F5F9');
-          bodyPath.setAttribute('stroke', '#475569');
-        }
+        if (bodyPath) { bodyPath.setAttribute('fill', '#F1F5F9'); bodyPath.setAttribute('stroke', '#475569'); }
         if (topSand) topSand.setAttribute('fill', '#CBD5E1');
       }
     }
 
-    // 取得模組在當前主題下的高可視色彩（避免標準字炭黑色在暗夜模式不明顯）
     function getModuleDisplayColor(mod) {
       if (!mod) return '#d95338';
-      if (mod.id === 'visual') {
-        return appState.theme === 'dark' ? '#E2E8F0' : '#1E293B';
-      }
+      if (mod.id === 'visual') return appState.theme === 'dark' ? '#E2E8F0' : '#1E293B';
       return mod.color;
     }
 
-    // ==========================================
-    // 3. 初始化與 LocalStorage 永久鎖定儲存讀寫（dakusa_tracker_store_v6）
-    // ==========================================
     function loadState() {
       try {
-        const rawStore = localStorage.getItem(STORAGE_STORE_KEY_V6);
+        const rawStore = localStorage.getItem(STORAGE_STORE_KEY_V7);
         if (rawStore) {
           const parsed = JSON.parse(rawStore);
           if (parsed && Array.isArray(parsed.modules) && parsed.modules.length > 0 && Array.isArray(parsed.logs)) {
             appState.modules = parsed.modules;
             appState.logs = parsed.logs;
-            appState.moodTags = Array.isArray(parsed.moodTags) && parsed.moodTags.length > 0
-              ? parsed.moodTags
-              : [...DEFAULT_MOOD_TAGS];
-
+            appState.moodTags = Array.isArray(parsed.moodTags) && parsed.moodTags.length > 0 ? parsed.moodTags : [...DEFAULT_MOOD_TAGS];
             const visMod = appState.modules.find(m => m.id === 'visual');
-            if (visMod && (visMod.color === '#F3F4F6' || visMod.color.toLowerCase() === '#ffffff')) {
-              visMod.color = '#1E293B';
-            }
-
+            if (visMod && (visMod.color === '#F3F4F6' || visMod.color.toLowerCase() === '#ffffff')) visMod.color = '#1E293B';
             const latestMonth = getLatestMonthKey(appState.logs);
             if (latestMonth) appState.expandedMonths = new Set([latestMonth]);
             updateStorageQuotaDisplay();
             return;
           }
         }
-      } catch (e) {
-        console.error('讀取 v6 儲存資料失敗:', e);
-      }
+      } catch (e) { console.error('讀取 v7 儲存資料失敗:', e); }
 
-      // 首次初始化 v6 資料庫
       appState.modules = JSON.parse(JSON.stringify(DEFAULT_MODULES));
       appState.logs = createFullTimelineLogs();
       appState.moodTags = [...DEFAULT_MOOD_TAGS];
@@ -1355,14 +1187,8 @@
 
     function saveState() {
       try {
-        const payload = {
-          version: 'v6',
-          updatedAt: new Date().toISOString(),
-          modules: appState.modules,
-          logs: appState.logs,
-          moodTags: appState.moodTags
-        };
-        localStorage.setItem(STORAGE_STORE_KEY_V6, JSON.stringify(payload));
+        const payload = { version: 'v7', updatedAt: new Date().toISOString(), modules: appState.modules, logs: appState.logs, moodTags: appState.moodTags };
+        localStorage.setItem(STORAGE_STORE_KEY_V7, JSON.stringify(payload));
         updateStorageQuotaDisplay();
       } catch (e) {
         showToast('儲存空間已滿，建議立即點擊「備份進度檔」下載 JSON 備份或改用外部圖片網址！', 'error');
@@ -1373,14 +1199,12 @@
       const el = document.getElementById('storageQuotaHint');
       if (!el) return;
       try {
-        const raw = localStorage.getItem(STORAGE_STORE_KEY_V6) || '';
+        const raw = localStorage.getItem(STORAGE_STORE_KEY_V7) || '';
         const usedBytes = new Blob([raw]).size;
         const usedKB = (usedBytes / 1024).toFixed(1);
         const pct = Math.min(100, Math.round((usedBytes / (5 * 1024 * 1024)) * 100));
         el.textContent = `本機圖庫已用 ${usedKB} KB (${pct}%)`;
-      } catch (e) {
-        el.textContent = '本機儲存正常';
-      }
+      } catch (e) { el.textContent = '本機儲存正常'; }
     }
 
     function getLatestMonthKey(logs) {
@@ -1402,9 +1226,6 @@
       return isNaN(d.getTime()) ? '' : days[d.getDay()];
     }
 
-    // ==========================================
-    // 4. 畫面渲染核心函式
-    // ==========================================
     function renderAll() {
       renderKPIs();
       renderModules();
@@ -1415,9 +1236,7 @@
 
     function calculateWeightedOverall() {
       let weightedSum = 0;
-      appState.modules.forEach(m => {
-        weightedSum += (m.percent / 100) * (m.weight * 100);
-      });
+      appState.modules.forEach(m => { weightedSum += (m.percent / 100) * (m.weight * 100); });
       return Number(weightedSum.toFixed(1));
     }
 
@@ -1427,12 +1246,13 @@
       document.getElementById('overallPercentText').textContent = displayOverall;
 
       const tagEl = document.getElementById('overallStatusTag');
-      if (overall <= 15) tagEl.textContent = '草圖定錨 · 邁向線稿';
-      else if (overall < 40) tagEl.textContent = '線稿與色稿攻堅期';
-      else if (overall < 75) tagEl.textContent = '細化精修 · 反覆推敲';
-      else tagEl.textContent = '排版整合 · 完稿衝刺';
+      if (tagEl) {
+        if (overall <= 15) tagEl.textContent = '草圖定錨 · 邁向線稿';
+        else if (overall < 40) tagEl.textContent = '線稿與色稿攻堅期';
+        else if (overall < 75) tagEl.textContent = '細化精修 · 反覆推敲';
+        else tagEl.textContent = '排版整合 · 完稿衝刺';
+      }
 
-      // 更新動態沙漏
       const topHeight = Math.max(2, 27 * (1 - overall / 100));
       const topY = 37 - topHeight;
       document.getElementById('topSandRect').setAttribute('y', topY.toFixed(1));
@@ -1443,7 +1263,6 @@
       document.getElementById('bottomSandRect').setAttribute('y', bottomY.toFixed(1));
       document.getElementById('bottomSandRect').setAttribute('height', bottomHeight.toFixed(1));
 
-      // 距離 117.3 (2028-03-31) 倒數
       const startDate = new Date('2026-09-01T00:00:00');
       const endDate = new Date('2028-03-31T23:59:59');
       const now = new Date();
@@ -1456,7 +1275,6 @@
       document.getElementById('timelineElapsedBar').style.width = `${elapsedPct}%`;
       document.getElementById('elapsedPercentLabel').textContent = `時程已過 ${elapsedPct}%`;
 
-      // 累計時數與紀錄筆數
       const totalHours = appState.logs.reduce((sum, item) => sum + (parseFloat(item.hours) || 0), 0);
       const count = appState.logs.length;
       const avgHours = count > 0 ? (totalHours / count).toFixed(1) : 0;
@@ -1465,7 +1283,6 @@
       document.getElementById('totalLogsCountBadge').textContent = `${count} 筆足跡`;
       document.getElementById('avgHoursSubtext').innerHTML = `平均每次創作投入 <span class="text-slate-900 dark:text-gray-100 font-semibold">${avgHours}</span> 小時`;
 
-      // 活躍天數
       const uniqueDates = [...new Set(appState.logs.map(l => l.date))].sort();
       document.getElementById('activeDaysText').textContent = uniqueDates.length;
 
@@ -1483,22 +1300,16 @@
     function renderModules() {
       const container = document.getElementById('modulesContainer');
       container.innerHTML = '';
-
       const pipelineSteps = [
-        { name: '草圖', threshold: 10 },
-        { name: '線稿', threshold: 35 },
-        { name: '色稿', threshold: 65 },
-        { name: '細化', threshold: 85 },
+        { name: '草圖', threshold: 10 }, { name: '線稿', threshold: 35 },
+        { name: '色稿', threshold: 65 }, { name: '細化', threshold: 85 },
         { name: '排版/定稿', threshold: 100 }
       ];
 
       appState.modules.forEach(mod => {
         const isSelected = appState.selectedModuleFilter === mod.id;
         const modLogsCount = appState.logs.filter(l => l.module === mod.id).length;
-        const modHours = appState.logs
-          .filter(l => l.module === mod.id)
-          .reduce((acc, cur) => acc + (parseFloat(cur.hours) || 0), 0);
-
+        const modHours = appState.logs.filter(l => l.module === mod.id).reduce((acc, cur) => acc + (parseFloat(cur.hours) || 0), 0);
         const dispColor = getModuleDisplayColor(mod);
         const weightPct = Math.round(mod.weight * 100);
         const contributedPct = ((mod.percent / 100) * weightPct).toFixed(1);
@@ -1512,20 +1323,11 @@
 
         const pipelineHTML = pipelineSteps.map(step => {
           const reached = mod.percent >= step.threshold;
-          return `<span class="text-[10px] px-1.5 py-0.5 rounded border ${
-            reached
-              ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/30 font-semibold'
-              : 'bg-slate-50 dark:bg-white/[0.04] text-slate-500 dark:text-gray-400 border-slate-200 dark:border-white/10'
-          }">${reached ? '✓ ' : ''}${step.name}(${step.threshold}%)</span>`;
+          return `<span class="text-[10px] px-1.5 py-0.5 rounded border ${reached ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/30 font-semibold' : 'bg-slate-50 dark:bg-white/[0.04] text-slate-500 dark:text-gray-400 border-slate-200 dark:border-white/10'}">${reached ? '✓ ' : ''}${step.name}(${step.threshold}%)</span>`;
         }).join('');
 
         const card = document.createElement('div');
-        card.className = `p-3.5 rounded-xl border transition cursor-pointer ${
-          isSelected
-            ? 'bg-orange-50/70 dark:bg-orange-500/10 border-terracotta shadow-md shadow-orange-500/10'
-            : 'bg-white dark:bg-[#16151d] border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25 shadow-2xs'
-        }`;
-
+        card.className = `p-3.5 rounded-xl border transition cursor-pointer ${isSelected ? 'bg-orange-50/70 dark:bg-orange-500/10 border-terracotta shadow-md shadow-orange-500/10' : 'bg-white dark:bg-[#16151d] border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25 shadow-2xs'}`;
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2" onclick="toggleModuleFilter('${mod.id}')">
             <div class="flex items-center gap-2.5 min-w-0 flex-1">
@@ -1533,44 +1335,30 @@
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="font-bold text-sm text-slate-900 dark:text-gray-100">${mod.name}</span>
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300">
-                    權重 ${weightPct}% · 貢獻 +${contributedPct}%
-                  </span>
-                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-500/15 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-500/30">
-                    ${stageName}
-                  </span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300">權重 ${weightPct}% · 貢獻 +${contributedPct}%</span>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-500/15 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-500/30">${stageName}</span>
                   <span class="text-[11px] text-slate-500 dark:text-gray-400">(${modLogsCount} 筆 · ${modHours}h)</span>
                 </div>
                 <p class="text-[11px] text-slate-600 dark:text-gray-400 truncate mt-0.5">${mod.targetText}</p>
               </div>
             </div>
-
             <div class="flex items-center gap-1.5 flex-shrink-0" onclick="event.stopPropagation()">
-              <button onclick="adjustModulePercent('${mod.id}', -2)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 border border-slate-300 dark:border-white/10 text-slate-700 dark:text-gray-200 font-bold text-xs flex items-center justify-center transition" title="微調進度 -2%">-</button>
+              <button onclick="adjustModulePercent('${mod.id}', -2)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 border border-slate-300 dark:border-white/10 text-slate-700 dark:text-gray-200 font-bold text-xs flex items-center justify-center transition">-</button>
               <span class="font-mono text-sm font-extrabold w-12 text-right" style="color: ${dispColor};">${mod.percent}%</span>
-              <button onclick="adjustModulePercent('${mod.id}', 2)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-gray-100 font-bold text-xs flex items-center justify-center transition" title="微調進度 +2%">+</button>
+              <button onclick="adjustModulePercent('${mod.id}', 2)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-gray-100 font-bold text-xs flex items-center justify-center transition">+</button>
             </div>
           </div>
-
-          <!-- 工序管線進度條 -->
           <div class="w-full h-2 bg-slate-100 dark:bg-white/10 border border-slate-200/80 dark:border-white/5 rounded-full overflow-hidden mb-2" onclick="toggleModuleFilter('${mod.id}')">
             <div class="h-full rounded-full transition-all duration-500" style="width: ${mod.percent}%; background-color: ${dispColor};"></div>
           </div>
-
-          <!-- 五階段檢核微徽章 -->
-          <div class="flex flex-wrap items-center gap-1.5" onclick="toggleModuleFilter('${mod.id}')">
-            ${pipelineHTML}
-          </div>
+          <div class="flex flex-wrap items-center gap-1.5" onclick="toggleModuleFilter('${mod.id}')">${pipelineHTML}</div>
         `;
         container.appendChild(card);
       });
 
       const clearBtn = document.getElementById('clearFilterBtn');
-      if (appState.selectedModuleFilter !== 'all') {
-        clearBtn.classList.remove('hidden');
-      } else {
-        clearBtn.classList.add('hidden');
-      }
+      if (appState.selectedModuleFilter !== 'all') clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
     }
 
     function renderRadarChart() {
@@ -1616,15 +1404,11 @@
           maintainAspectRatio: false,
           scales: {
             r: {
-              min: 0,
-              max: 100,
+              min: 0, max: 100,
               ticks: { stepSize: 25, display: false },
               grid: { color: gridColor },
               angleLines: { color: angleLineColor },
-              pointLabels: {
-                color: pointLabelColor,
-                font: { family: "'Noto Sans TC', 'Inter', sans-serif", size: 11, weight: '600' }
-              }
+              pointLabels: { color: pointLabelColor, font: { family: "'Noto Sans TC', 'Inter', sans-serif", size: 11, weight: '600' } }
             }
           },
           plugins: {
@@ -1642,31 +1426,24 @@
       });
     }
 
-    // 渲染熱力圖（雙主題對比色階 ＋ 翡翠綠審查/里程碑節點標記）
     function renderHeatmap() {
       const grid = document.getElementById('heatmapGrid');
       const monthsRow = document.getElementById('heatmapMonthsRow');
       grid.innerHTML = '';
       monthsRow.innerHTML = '';
-
       const isDark = appState.theme === 'dark';
 
       const dailyMap = {};
       appState.logs.forEach(log => {
-        if (!dailyMap[log.date]) {
-          dailyMap[log.date] = { hours: 0, items: [], hasMilestone: false };
-        }
+        if (!dailyMap[log.date]) dailyMap[log.date] = { hours: 0, items: [], hasMilestone: false };
         dailyMap[log.date].hours += parseFloat(log.hours) || 0;
         dailyMap[log.date].items.push(log);
-        if (isMilestoneLog(log)) {
-          dailyMap[log.date].hasMilestone = true;
-        }
+        if (isMilestoneLog(log)) dailyMap[log.date].hasMilestone = true;
       });
 
       const totalWeeks = 28;
       const startDate = new Date('2026-07-06T00:00:00');
       const today = new Date();
-
       let lastMonth = -1;
       const monthNames = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
 
@@ -1678,9 +1455,7 @@
         monthSpan.className = 'flex-1 text-left font-semibold';
         if (m !== lastMonth) {
           monthSpan.textContent = monthNames[m];
-          if (m >= 8 && m <= 11) {
-            monthSpan.classList.add('text-amber-800', 'dark:text-amber-300');
-          }
+          if (m >= 8 && m <= 11) monthSpan.classList.add('text-amber-800', 'dark:text-amber-300');
           lastMonth = m;
         }
         monthsRow.appendChild(monthSpan);
@@ -1698,14 +1473,9 @@
           cell.type = 'button';
           cell.dataset.date = dateStr;
 
-          let colorStyle = isDark
-            ? 'background-color: #1f1e28; border-color: rgba(255, 255, 255, 0.08);'
-            : 'background-color: #F1F5F9; border-color: #E2E8F0;';
-
+          let colorStyle = isDark ? 'background-color: #1f1e28; border-color: rgba(255, 255, 255, 0.08);' : 'background-color: #F1F5F9; border-color: #E2E8F0;';
           if (isFuture) {
-            colorStyle = isDark
-              ? 'background-color: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.04); opacity: 0.45;'
-              : 'background-color: #F8FAFC; border-color: #F1F5F9; opacity: 0.55;';
+            colorStyle = isDark ? 'background-color: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.04); opacity: 0.45;' : 'background-color: #F8FAFC; border-color: #F1F5F9; opacity: 0.55;';
           } else if (hours > 0 && hours <= 2.5) {
             colorStyle = 'background-color: #FCD34D; border-color: #F59E0B;';
           } else if (hours > 2.5 && hours <= 4.0) {
@@ -1719,9 +1489,7 @@
           const isSelectedDate = appState.selectedDateFilter === dateStr;
           const ringOffsetClass = isDark ? 'ring-offset-[#16151c]' : 'ring-offset-white';
           const milestoneRingClass = hasMilestone ? `ring-2 ring-emerald-500 ring-offset-1 ${ringOffsetClass}` : '';
-          cell.className = `heat-cell w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-[4px] border relative ${milestoneRingClass} ${
-            isSelectedDate ? 'ring-2 ring-slate-900 dark:ring-white scale-125 z-10' : ''
-          }`;
+          cell.className = `heat-cell w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-[4px] border relative ${milestoneRingClass} ${isSelectedDate ? 'ring-2 ring-slate-900 dark:ring-white scale-125 z-10' : ''}`;
           cell.style = colorStyle;
 
           if (hasMilestone) {
@@ -1734,9 +1502,7 @@
             const tooltip = document.getElementById('heatTooltip');
             document.getElementById('tooltipDate').textContent = `${dateStr} (${getWeekdayLabel(dateStr)})${isFuture ? ' · 未來' : ''}`;
             if (record) {
-              const mileBadge = hasMilestone
-                ? `<span class="inline-block ml-1.5 px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 text-[10px] font-bold">🏆 審查/關鍵節點</span>`
-                : '';
+              const mileBadge = hasMilestone ? `<span class="inline-block ml-1.5 px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 text-[10px] font-bold">🏆 審查/關鍵節點</span>` : '';
               document.getElementById('tooltipInfo').innerHTML = `投入 <span class="text-amber-700 dark:text-amber-300 font-bold">${record.hours} 小時</span>${mileBadge}<br/><span class="text-slate-700 dark:text-gray-200 text-[11px]">• ${escapeHTML(record.items[0].title)}</span>`;
             } else {
               document.getElementById('tooltipInfo').textContent = isFuture ? '尚未抵達的創作日' : '純白未染色（點擊可補記進度）';
@@ -1745,21 +1511,15 @@
             positionTooltip(e);
           });
           cell.addEventListener('mousemove', positionTooltip);
-          cell.addEventListener('mouseleave', () => {
-            document.getElementById('heatTooltip').classList.add('hidden');
-          });
+          cell.addEventListener('mouseleave', () => { document.getElementById('heatTooltip').classList.add('hidden'); });
 
-          // 雙向連動：點擊熱力圖某天，自動展開該月份並展開當天卡片詳情
           cell.addEventListener('click', () => {
             if (appState.selectedDateFilter === dateStr) {
               clearDateFilter();
             } else {
               appState.selectedDateFilter = dateStr;
-              const monthKey = dateStr.slice(0, 7);
-              appState.expandedMonths.add(monthKey);
-              if (record && record.items) {
-                record.items.forEach(item => appState.expandedLogIds.add(item.id));
-              }
+              appState.expandedMonths.add(dateStr.slice(0, 7));
+              if (record && record.items) record.items.forEach(item => appState.expandedLogIds.add(item.id));
               updateSelectedDateBanner();
               renderHeatmap();
               renderTimeline();
@@ -1804,9 +1564,6 @@
       }
     }
 
-    // ==========================================
-    // 5. 依月份分類摺疊 ＋ 單日手風琴展開 ＋ 「僅看審查與關鍵節點」篩選 ＋ 大圖燈箱
-    // ==========================================
     function toggleMilestoneOnlyFilter() {
       appState.milestoneOnly = !appState.milestoneOnly;
       const btn = document.getElementById('milestoneFilterBtn');
@@ -1822,22 +1579,13 @@
     function renderTimeline() {
       const container = document.getElementById('timelineContainer');
       const keyword = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-
       const sortedLogs = [...appState.logs].sort((a, b) => b.date.localeCompare(a.date));
 
       const filtered = sortedLogs.filter(log => {
-        if (appState.milestoneOnly && !isMilestoneLog(log)) {
-          return false;
-        }
-        if (appState.selectedModuleFilter !== 'all' && log.module !== appState.selectedModuleFilter) {
-          return false;
-        }
-        if (appState.selectedStageFilter !== 'all' && (log.stage || '草圖階段') !== appState.selectedStageFilter) {
-          return false;
-        }
-        if (appState.selectedDateFilter && log.date !== appState.selectedDateFilter) {
-          return false;
-        }
+        if (appState.milestoneOnly && !isMilestoneLog(log)) return false;
+        if (appState.selectedModuleFilter !== 'all' && log.module !== appState.selectedModuleFilter) return false;
+        if (appState.selectedStageFilter !== 'all' && (log.stage || '草圖階段') !== appState.selectedStageFilter) return false;
+        if (appState.selectedDateFilter && log.date !== appState.selectedDateFilter) return false;
         if (keyword) {
           const haystack = `${log.title} ${log.notes} ${log.mood} ${log.stage || ''} ${log.outputMetric || ''}`.toLowerCase();
           if (!haystack.includes(keyword)) return false;
@@ -1849,22 +1597,14 @@
       container.innerHTML = '';
 
       if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="py-12 text-center bg-slate-50 dark:bg-white/[0.03] rounded-2xl border border-dashed border-slate-300 dark:border-white/15">
-            <p class="text-sm font-medium text-slate-700 dark:text-gray-300">找不到符合條件的創作足跡</p>
-            <p class="text-xs text-slate-500 dark:text-gray-400 mt-1">試著清除日期、模組或關鍵節點篩選，或點擊右上角「紀錄今日進度」留下新的沙粒痕跡！</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="py-12 text-center bg-slate-50 dark:bg-white/[0.03] rounded-2xl border border-dashed border-slate-300 dark:border-white/15"><p class="text-sm font-medium text-slate-700 dark:text-gray-300">找不到符合條件的創作足跡</p></div>`;
         return;
       }
 
-      // 依 'YYYY-MM' 分組（由新到舊）
       const monthGroupsMap = new Map();
       filtered.forEach(log => {
         const monthKey = log.date.slice(0, 7);
-        if (!monthGroupsMap.has(monthKey)) {
-          monthGroupsMap.set(monthKey, []);
-        }
+        if (!monthGroupsMap.has(monthKey)) monthGroupsMap.set(monthKey, []);
         monthGroupsMap.get(monthKey).push(log);
       });
 
@@ -1883,25 +1623,16 @@
         const modDotsHTML = uniqueModIds.map(mId => {
           const mObj = appState.modules.find(m => m.id === mId) || appState.modules[0];
           const mColor = getModuleDisplayColor(mObj);
-          return `<span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-white dark:bg-white/5 text-slate-700 dark:text-gray-300 border border-slate-200 dark:border-white/10">
-            <span class="w-1.5 h-1.5 rounded-full" style="background-color:${mColor}"></span>
-            ${mObj.name.split('（')[0]}
-          </span>`;
+          return `<span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-white dark:bg-white/5 text-slate-700 dark:text-gray-300 border border-slate-200 dark:border-white/10"><span class="w-1.5 h-1.5 rounded-full" style="background-color:${mColor}"></span>${mObj.name.split('（')[0]}</span>`;
         }).join('');
 
-        // 月份外框容器
         const monthWrapper = document.createElement('div');
         monthWrapper.className = 'rounded-2xl bg-white dark:bg-[#16151d] border border-slate-200 dark:border-white/10 overflow-hidden shadow-2xs transition';
 
-        // 月份標題列（Accordion Header）
         const headerBtn = document.createElement('button');
         headerBtn.type = 'button';
         headerBtn.onclick = () => toggleMonthGroup(monthKey);
-        headerBtn.className = `w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-left transition ${
-          isMonthOpen
-            ? 'bg-slate-50 dark:bg-white/[0.04] border-b border-slate-200 dark:border-white/10'
-            : 'hover:bg-slate-50/70 dark:hover:bg-white/[0.03]'
-        }`;
+        headerBtn.className = `w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-left transition ${isMonthOpen ? 'bg-slate-50 dark:bg-white/[0.04] border-b border-slate-200 dark:border-white/10' : 'hover:bg-slate-50/70 dark:hover:bg-white/[0.03]'}`;
 
         headerBtn.innerHTML = `
           <div class="flex items-center gap-3">
@@ -1911,32 +1642,22 @@
             <div>
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="font-serif text-base sm:text-lg font-bold text-slate-900 dark:text-gray-100">${yearStr}年 ${monthNum}月</span>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">
-                  ${logsInMonth.length} 筆紀錄 · ${uniqueDaysInMonth} 天
-                </span>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-500/15 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-500/30">
-                  ⏱ 共 ${Number.isInteger(totalMonthHours) ? totalMonthHours : totalMonthHours.toFixed(1)} 小時
-                </span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">${logsInMonth.length} 筆紀錄 · ${uniqueDaysInMonth} 天</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-500/15 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-500/30">⏱ 共 ${Number.isInteger(totalMonthHours) ? totalMonthHours : totalMonthHours.toFixed(1)} 小時</span>
                 ${milestoneCountInMonth > 0 ? `<span class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30">🏆 ${milestoneCountInMonth} 關鍵節點</span>` : ''}
               </div>
             </div>
           </div>
-
           <div class="flex items-center gap-1.5 flex-wrap">
-            <div class="hidden md:flex items-center gap-1.5 mr-2">
-              ${modDotsHTML}
-            </div>
+            <div class="hidden md:flex items-center gap-1.5 mr-2">${modDotsHTML}</div>
             <span class="text-xs font-medium text-slate-500 dark:text-gray-400">${isMonthOpen ? '收合月份' : '點開檢視'}</span>
           </div>
         `;
 
-        // 月份內容區（手風琴 body）
         const bodyDiv = document.createElement('div');
         bodyDiv.className = `accordion-content ${isMonthOpen ? 'open' : ''}`;
-
         const innerDiv = document.createElement('div');
         innerDiv.className = 'accordion-inner';
-
         const listContainer = document.createElement('div');
         listContainer.className = 'p-3 sm:p-4 space-y-2.5 bg-slate-50/40 dark:bg-black/20';
 
@@ -1949,85 +1670,44 @@
           const weekday = getWeekdayLabel(log.date);
           const stageLabel = log.stage || '草圖階段';
 
-          const formattedNotes = (log.notes || '')
-            .split('\n')
-            .map(line => `<p class="text-xs sm:text-sm text-slate-700 dark:text-gray-300 leading-relaxed">${escapeHTML(line)}</p>`)
-            .join('');
+          const formattedNotes = (log.notes || '').split('\n').map(line => `<p class="text-xs sm:text-sm text-slate-700 dark:text-gray-300 leading-relaxed">${escapeHTML(line)}</p>`).join('');
 
           const dayCard = document.createElement('div');
-          dayCard.className = `rounded-xl border transition ${
-            isMile
-              ? (isLogExpanded ? 'bg-emerald-50/40 dark:bg-emerald-500/10 border-emerald-500 shadow-md' : 'bg-white dark:bg-[#141319] border-emerald-400 dark:border-emerald-500/50 hover:border-emerald-500')
-              : (isLogExpanded ? 'bg-white dark:bg-[#191821] border-amber-400 dark:border-amber-500/50 shadow-md' : 'bg-white dark:bg-[#141319] border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25')
-          }`;
+          dayCard.className = `rounded-xl border transition ${isMile ? (isLogExpanded ? 'bg-emerald-50/40 dark:bg-emerald-500/10 border-emerald-500 shadow-md' : 'bg-white dark:bg-[#141319] border-emerald-400 dark:border-emerald-500/50 hover:border-emerald-500') : (isLogExpanded ? 'bg-white dark:bg-[#191821] border-amber-400 dark:border-amber-500/50 shadow-md' : 'bg-white dark:bg-[#141319] border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/25')}`;
 
           dayCard.innerHTML = `
-            <!-- 精簡摘要列（點擊展開/收合當天完整資訊） -->
             <div onclick="toggleLogDetail('${log.id}')" class="px-3.5 sm:px-4 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 cursor-pointer select-none">
               <div class="flex items-center gap-2.5 min-w-0 flex-1">
                 <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background-color: ${isMile ? '#10b981' : modColor};"></span>
-                <span class="font-mono text-xs font-bold ${isMile ? 'text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border-emerald-300 dark:border-emerald-500/30' : 'text-amber-900 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 border-amber-200 dark:border-amber-500/30'} px-2 py-0.5 rounded border flex-shrink-0">
-                  ${dayShort} <span class="text-[10px] opacity-80">${weekday}</span>
-                </span>
-                <span class="text-[11px] font-semibold px-2 py-0.5 rounded border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 flex-shrink-0 hidden sm:inline-block" style="color: ${modColor};">
-                  ${mod.name.split('（')[0]}
-                </span>
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded ${isMile ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30' : 'bg-teal-50 dark:bg-teal-500/15 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-500/30'} flex-shrink-0 hidden md:inline-block">
-                  ${escapeHTML(stageLabel)}
-                </span>
+                <span class="font-mono text-xs font-bold ${isMile ? 'text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border-emerald-300 dark:border-emerald-500/30' : 'text-amber-900 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 border-amber-200 dark:border-amber-500/30'} px-2 py-0.5 rounded border flex-shrink-0">${dayShort} <span class="text-[10px] opacity-80">${weekday}</span></span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 flex-shrink-0 hidden sm:inline-block" style="color: ${modColor};">${mod.name.split('（')[0]}</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded ${isMile ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30' : 'bg-teal-50 dark:bg-teal-500/15 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-500/30'} flex-shrink-0 hidden md:inline-block">${escapeHTML(stageLabel)}</span>
                 ${log.imageUrl ? `<span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-gray-200 flex-shrink-0" title="此筆紀錄附有圖片">🖼️</span>` : ''}
                 <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-gray-100 truncate flex-1">${escapeHTML(log.title)}</h4>
               </div>
-
               <div class="flex items-center gap-2 flex-shrink-0 ml-auto sm:ml-0">
                 <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-gray-300 hidden lg:inline-block">${escapeHTML(log.mood || '🖋️ 線稿推進')}</span>
                 <span class="text-xs font-mono font-bold text-slate-800 dark:text-gray-200 bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/10 px-2 py-0.5 rounded">⏱ ${log.hours}h</span>
-                <span class="text-slate-500 dark:text-gray-400 transition-transform duration-200 ${isLogExpanded ? 'rotate-180 text-terracotta' : ''}">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                </span>
+                <span class="text-slate-500 dark:text-gray-400 transition-transform duration-200 ${isLogExpanded ? 'rotate-180 text-terracotta' : ''}"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></span>
               </div>
             </div>
-
-            <!-- 單日詳細資訊展開區 -->
             <div class="accordion-content ${isLogExpanded ? 'open' : ''}">
               <div class="accordion-inner">
                 <div class="px-4 pb-4 pt-2.5 border-t border-slate-200 dark:border-white/10 space-y-3 bg-slate-50/70 dark:bg-white/[0.02]">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10" style="color: ${modColor};">
-                        模組：${mod.name}
-                      </span>
-                      <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-teal-50 dark:bg-teal-500/15 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-500/30">
-                        工序：${escapeHTML(stageLabel)}
-                      </span>
+                      <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10" style="color: ${modColor};">模組：${mod.name}</span>
+                      <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-teal-50 dark:bg-teal-500/15 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-500/30">工序：${escapeHTML(stageLabel)}</span>
                       <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-gray-300">${escapeHTML(log.mood || '🖋️ 線稿推進')}</span>
                       ${log.outputMetric ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">產出：${escapeHTML(log.outputMetric)}</span>` : ''}
                     </div>
-
                     <div class="flex items-center gap-1.5">
-                      <button type="button" onclick="editLog('${log.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 dark:bg-white/10 dark:hover:bg-amber-500/20 border border-slate-300 dark:border-white/15 text-xs font-medium text-slate-700 dark:text-gray-200 hover:text-amber-800 dark:hover:text-amber-300 flex items-center gap-1 transition">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                        <span>編輯</span>
-                      </button>
-                      <button type="button" onclick="deleteLog('${log.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-red-50 dark:bg-white/10 dark:hover:bg-red-500/20 border border-slate-300 dark:border-white/15 hover:border-red-300 text-xs font-medium text-slate-600 dark:text-gray-300 hover:text-red-700 dark:hover:text-red-300 flex items-center gap-1 transition">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                        <span>刪除</span>
-                      </button>
+                      <button type="button" onclick="editLog('${log.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 dark:bg-white/10 dark:hover:bg-amber-500/20 border border-slate-300 dark:border-white/15 text-xs font-medium text-slate-700 dark:text-gray-200 hover:text-amber-800 dark:hover:text-amber-300 flex items-center gap-1 transition"><span>編輯</span></button>
+                      <button type="button" onclick="deleteLog('${log.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-red-50 dark:bg-white/10 dark:hover:bg-red-500/20 border border-slate-300 dark:border-white/15 hover:border-red-300 text-xs font-medium text-slate-600 dark:text-gray-300 hover:text-red-700 dark:hover:text-red-300 flex items-center gap-1 transition"><span>刪除</span></button>
                     </div>
                   </div>
-
-                  <div class="p-3.5 rounded-xl bg-white dark:bg-[#111016] border border-slate-200 dark:border-white/10 space-y-1.5">
-                    ${formattedNotes || '<p class="text-xs text-slate-400">無額外詳細筆記</p>'}
-                  </div>
-
-                  ${log.imageUrl ? `
-                    <div class="pt-1">
-                      <div onclick="openLightbox('${escapeHTML(log.imageUrl)}', '${escapeHTML(log.date + ' · ' + log.title)}')" class="inline-block relative group cursor-zoom-in rounded-xl overflow-hidden border border-slate-300 dark:border-white/15 shadow-sm bg-slate-100 dark:bg-black/40">
-                        <img src="${escapeHTML(log.imageUrl)}" alt="製作進度附圖" class="max-h-56 object-contain group-hover:scale-[1.02] transition-transform duration-300" onerror="this.parentElement.style.display='none'" />
-                        <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-[11px] font-semibold opacity-95 group-hover:bg-terracotta transition">🔍 點擊放大檢視</span>
-                      </div>
-                    </div>
-                  ` : ''}
+                  <div class="p-3.5 rounded-xl bg-white dark:bg-[#111016] border border-slate-200 dark:border-white/10 space-y-1.5">${formattedNotes || '<p class="text-xs text-slate-400">無額外詳細筆記</p>'}</div>
+                  ${log.imageUrl ? `<div class="pt-1"><div onclick="openLightbox('${escapeHTML(log.imageUrl)}', '${escapeHTML(log.date + ' · ' + log.title)}')" class="inline-block relative group cursor-zoom-in rounded-xl overflow-hidden border border-slate-300 dark:border-white/15 shadow-sm bg-slate-100 dark:bg-black/40"><img src="${escapeHTML(log.imageUrl)}" alt="製作進度附圖" class="max-h-56 object-contain group-hover:scale-[1.02] transition-transform duration-300" onerror="this.parentElement.style.display='none'" /><span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-[11px] font-semibold opacity-95 group-hover:bg-terracotta transition">🔍 點擊放大檢視</span></div></div>` : ''}
                 </div>
               </div>
             </div>
@@ -2044,20 +1724,14 @@
     }
 
     function toggleMonthGroup(monthKey) {
-      if (appState.expandedMonths.has(monthKey)) {
-        appState.expandedMonths.delete(monthKey);
-      } else {
-        appState.expandedMonths.add(monthKey);
-      }
+      if (appState.expandedMonths.has(monthKey)) appState.expandedMonths.delete(monthKey);
+      else appState.expandedMonths.add(monthKey);
       renderTimeline();
     }
 
     function toggleLogDetail(logId) {
-      if (appState.expandedLogIds.has(logId)) {
-        appState.expandedLogIds.delete(logId);
-      } else {
-        appState.expandedLogIds.add(logId);
-      }
+      if (appState.expandedLogIds.has(logId)) appState.expandedLogIds.delete(logId);
+      else appState.expandedLogIds.add(logId);
       renderTimeline();
     }
 
@@ -2072,9 +1746,6 @@
       renderTimeline();
     }
 
-    // ==========================================
-    // 6. 雙軌圖片上傳處理（電腦選檔 / Ctrl+V 貼上自動壓縮 ＋ 全螢幕大圖燈箱）
-    // ==========================================
     function compressAndSetImage(file) {
       if (!file || !file.type.startsWith('image/')) {
         showToast('請選擇有效的圖片檔案（PNG / JPG / WebP）', 'error');
@@ -2086,23 +1757,13 @@
         img.onload = () => {
           const canvas = document.createElement('canvas');
           const MAX_DIM = 960;
-          let w = img.width;
-          let h = img.height;
+          let w = img.width, h = img.height;
           if (w > MAX_DIM || h > MAX_DIM) {
-            if (w > h) {
-              h = Math.round((h * MAX_DIM) / w);
-              w = MAX_DIM;
-            } else {
-              w = Math.round((w * MAX_DIM) / h);
-              h = MAX_DIM;
-            }
+            if (w > h) { h = Math.round((h * MAX_DIM) / w); w = MAX_DIM; }
+            else { w = Math.round((w * MAX_DIM) / h); h = MAX_DIM; }
           }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-
-          // 自動轉為輕量 JPEG（0.82 品質）以節省 LocalStorage 容量
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
           const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
           document.getElementById('entryImageUrl').value = compressedDataUrl;
           showImagePreview(compressedDataUrl);
@@ -2121,25 +1782,18 @@
 
     function updateImagePreviewFromInput() {
       const val = (document.getElementById('entryImageUrl').value || '').trim();
-      if (val) {
-        showImagePreview(val);
-      } else {
-        hideImagePreview();
-      }
+      if (val) showImagePreview(val);
+      else hideImagePreview();
     }
 
     function showImagePreview(src) {
-      const box = document.getElementById('imagePreviewBox');
-      const img = document.getElementById('entryImagePreview');
-      img.src = src;
-      box.classList.remove('hidden');
+      document.getElementById('entryImagePreview').src = src;
+      document.getElementById('imagePreviewBox').classList.remove('hidden');
     }
 
     function hideImagePreview() {
-      const box = document.getElementById('imagePreviewBox');
-      const img = document.getElementById('entryImagePreview');
-      img.src = '';
-      box.classList.add('hidden');
+      document.getElementById('entryImagePreview').src = '';
+      document.getElementById('imagePreviewBox').classList.add('hidden');
     }
 
     function clearEntryImage() {
@@ -2147,7 +1801,6 @@
       hideImagePreview();
     }
 
-    // 監聽全站貼上事件：當側邊抽屜開啟時，直接按 Ctrl+V 即可貼上剪貼簿截圖
     document.addEventListener('paste', (e) => {
       const drawer = document.getElementById('entryDrawer');
       if (!drawer || drawer.classList.contains('translate-x-full')) return;
@@ -2155,8 +1808,7 @@
       if (!clipboard || !clipboard.items) return;
       for (let i = 0; i < clipboard.items.length; i++) {
         if (clipboard.items[i].type.indexOf('image') !== -1) {
-          const blob = clipboard.items[i].getAsFile();
-          compressAndSetImage(blob);
+          compressAndSetImage(clipboard.items[i].getAsFile());
           e.preventDefault();
           break;
         }
@@ -2174,17 +1826,11 @@
       document.getElementById('lightboxImg').src = '';
     }
 
-    // ==========================================
-    // 7. 互動操作：模組微調、篩選、抽屜表單
-    // ==========================================
     function adjustModulePercent(moduleId, delta) {
       const mod = appState.modules.find(m => m.id === moduleId);
       if (!mod) return;
       mod.percent = Math.min(100, Math.max(0, mod.percent + delta));
-      saveState();
-      renderKPIs();
-      renderModules();
-      renderRadarChart();
+      saveState(); renderKPIs(); renderModules(); renderRadarChart();
       const contributed = ((mod.percent / 100) * (mod.weight * 100)).toFixed(1);
       showToast(`已更新「${mod.name}」為 ${mod.percent}%（貢獻整體進度 +${contributed}%）`);
     }
@@ -2192,46 +1838,35 @@
     function toggleModuleFilter(moduleId) {
       appState.selectedModuleFilter = (appState.selectedModuleFilter === moduleId) ? 'all' : moduleId;
       document.getElementById('moduleFilterSelect').value = appState.selectedModuleFilter;
-      if (appState.selectedModuleFilter !== 'all') {
-        expandAllMonths();
-      }
-      renderModules();
-      renderTimeline();
+      if (appState.selectedModuleFilter !== 'all') expandAllMonths();
+      renderModules(); renderTimeline();
     }
 
     function handleModuleSelectChange(val) {
       appState.selectedModuleFilter = val;
-      if (val !== 'all') {
-        expandAllMonths();
-      }
-      renderModules();
-      renderTimeline();
+      if (val !== 'all') expandAllMonths();
+      renderModules(); renderTimeline();
     }
 
     function handleStageSelectChange(val) {
       appState.selectedStageFilter = val;
-      if (val !== 'all') {
-        expandAllMonths();
-      }
+      if (val !== 'all') expandAllMonths();
       renderTimeline();
     }
 
     function resetModuleFilter() {
       appState.selectedModuleFilter = 'all';
       document.getElementById('moduleFilterSelect').value = 'all';
-      renderModules();
-      renderTimeline();
+      renderModules(); renderTimeline();
     }
 
     function clearDateFilter() {
       appState.selectedDateFilter = null;
       appState.expandedLogIds.clear();
-      renderHeatmap();
-      renderTimeline();
+      renderHeatmap(); renderTimeline();
     }
 
     function initFormOptions() {
-      // 1. 模組選擇按鈕
       const modGroup = document.getElementById('moduleRadioGroup');
       modGroup.innerHTML = '';
       appState.modules.forEach(mod => {
@@ -2244,7 +1879,6 @@
         modGroup.appendChild(btn);
       });
 
-      // 2. 製作工序選擇按鈕
       const stageGroup = document.getElementById('stageButtonsGroup');
       stageGroup.innerHTML = '';
       PIPELINE_STAGES.forEach(st => {
@@ -2257,7 +1891,6 @@
         stageGroup.appendChild(btn);
       });
 
-      // 3. 今日創作狀態按鈕
       renderMoodButtonsInForm();
     }
 
@@ -2275,11 +1908,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.dataset.mood = tag;
-        btn.className = `mood-option-btn px-3 py-1.5 ${!isDefault ? 'rounded-l-xl border-r-0' : 'rounded-xl'} border text-xs font-medium transition ${
-          currentSelected === tag
-            ? 'border-amber-500 bg-amber-50 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 font-bold'
-            : 'theme-inner-box text-slate-700 dark:text-gray-300 hover:border-slate-400'
-        }`;
+        btn.className = `mood-option-btn px-3 py-1.5 ${!isDefault ? 'rounded-l-xl border-r-0' : 'rounded-xl'} border text-xs font-medium transition ${currentSelected === tag ? 'border-amber-500 bg-amber-50 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 font-bold' : 'theme-inner-box text-slate-700 dark:text-gray-300 hover:border-slate-400'}`;
         btn.textContent = tag;
         btn.onclick = () => selectFormMood(tag);
         wrapper.appendChild(btn);
@@ -2288,12 +1917,10 @@
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
           delBtn.className = 'px-2 py-1.5 rounded-r-xl border border-l-0 theme-inner-box hover:bg-red-50 dark:hover:bg-red-500/20 text-slate-500 dark:text-gray-400 hover:text-red-700 text-xs transition';
-          delBtn.title = '移除此自訂狀態按鈕';
           delBtn.textContent = '×';
           delBtn.onclick = () => removeCustomMoodTag(idx);
           wrapper.appendChild(delBtn);
         }
-
         moodGroup.appendChild(wrapper);
       });
     }
@@ -2301,23 +1928,15 @@
     function toggleCustomMoodInput() {
       const box = document.getElementById('customMoodCreator');
       box.classList.toggle('hidden');
-      if (!box.classList.contains('hidden')) {
-        document.getElementById('newMoodText').focus();
-      }
+      if (!box.classList.contains('hidden')) document.getElementById('newMoodText').focus();
     }
 
     function addCustomMoodTag() {
       const emoji = document.getElementById('newMoodEmoji').value;
       const text = (document.getElementById('newMoodText').value || '').trim();
-      if (!text) {
-        showToast('請先輸入自訂狀態名稱！', 'error');
-        return;
-      }
+      if (!text) { showToast('請先輸入自訂狀態名稱！', 'error'); return; }
       const fullTag = `${emoji} ${text}`;
-      if (!appState.moodTags.includes(fullTag)) {
-        appState.moodTags.push(fullTag);
-        saveState();
-      }
+      if (!appState.moodTags.includes(fullTag)) { appState.moodTags.push(fullTag); saveState(); }
       document.getElementById('newMoodText').value = '';
       document.getElementById('customMoodCreator').classList.add('hidden');
       selectFormMood(fullTag);
@@ -2329,20 +1948,14 @@
       const removed = appState.moodTags[index];
       appState.moodTags.splice(index, 1);
       saveState();
-      if (document.getElementById('entryMood').value === removed) {
-        selectFormMood(appState.moodTags[0] || '🖋️ 線稿推進');
-      }
+      if (document.getElementById('entryMood').value === removed) selectFormMood(appState.moodTags[0] || '🖋️ 線稿推進');
       renderMoodButtonsInForm();
-      showToast(`已移除狀態按鈕「${removed}」`);
     }
 
     function appendQuickMetric(text) {
       const input = document.getElementById('entryOutputMetric');
-      if (!input.value.trim()) {
-        input.value = text;
-      } else if (!input.value.includes(text)) {
-        input.value = `${input.value.trim()}、${text}`;
-      }
+      if (!input.value.trim()) input.value = text;
+      else if (!input.value.includes(text)) input.value = `${input.value.trim()}、${text}`;
       input.focus();
     }
 
@@ -2377,14 +1990,11 @@
       renderMoodButtonsInForm();
     }
 
-    function setQuickHours(h) {
-      document.getElementById('entryHours').value = h;
-    }
+    function setQuickHours(h) { document.getElementById('entryHours').value = h; }
 
     function insertBulletPoint() {
       const textarea = document.getElementById('entryNotes');
-      const prefix = textarea.value.length > 0 && !textarea.value.endsWith('\n') ? '\n• ' : '• ';
-      textarea.value += prefix;
+      textarea.value += (textarea.value.length > 0 && !textarea.value.endsWith('\n') ? '\n• ' : '• ');
       textarea.focus();
     }
 
@@ -2409,19 +2019,12 @@
       document.getElementById('entryDrawer').classList.remove('translate-x-full');
     }
 
-    function openEntryDrawerForSelectedDate() {
-      openEntryDrawer(appState.selectedDateFilter || formatDateYMD(new Date()));
-    }
-
-    function closeEntryDrawer() {
-      document.getElementById('entryDrawer').classList.add('translate-x-full');
-      document.getElementById('drawerBackdrop').classList.add('hidden');
-    }
+    function openEntryDrawerForSelectedDate() { openEntryDrawer(appState.selectedDateFilter || formatDateYMD(new Date())); }
+    function closeEntryDrawer() { document.getElementById('entryDrawer').classList.add('translate-x-full'); document.getElementById('drawerBackdrop').classList.add('hidden'); }
 
     function editLog(logId) {
       const log = appState.logs.find(l => l.id === logId);
       if (!log) return;
-
       document.getElementById('drawerTitle').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span><span>編輯創作足跡</span>`;
       document.getElementById('entryId').value = log.id;
       document.getElementById('entryDate').value = log.date;
@@ -2432,18 +2035,12 @@
       document.getElementById('entryTitle').value = log.title;
       document.getElementById('entryNotes').value = log.notes || '';
       document.getElementById('entryImageUrl').value = log.imageUrl || '';
-      if (log.imageUrl) {
-        showImagePreview(log.imageUrl);
-      } else {
-        hideImagePreview();
-      }
+      if (log.imageUrl) showImagePreview(log.imageUrl); else hideImagePreview();
       updateStorageQuotaDisplay();
 
       selectFormModule(log.module);
       selectFormStage(log.stage || '草圖階段');
-      if (log.mood && !appState.moodTags.includes(log.mood)) {
-        appState.moodTags.push(log.mood);
-      }
+      if (log.mood && !appState.moodTags.includes(log.mood)) appState.moodTags.push(log.mood);
       selectFormMood(log.mood || '🖋️ 線稿推進');
 
       document.getElementById('drawerBackdrop').classList.remove('hidden');
@@ -2455,8 +2052,7 @@
       if (idx === -1) return;
       appState.logs.splice(idx, 1);
       appState.expandedLogIds.delete(logId);
-      saveState();
-      renderAll();
+      saveState(); renderAll();
       showToast('已移除該筆創作足跡');
     }
 
@@ -2475,9 +2071,7 @@
       const imageUrl = document.getElementById('entryImageUrl').value.trim();
 
       if (!title || !date) return;
-
-      const monthKey = date.slice(0, 7);
-      appState.expandedMonths.add(monthKey);
+      appState.expandedMonths.add(date.slice(0, 7));
 
       if (id) {
         const existing = appState.logs.find(l => l.id === id);
@@ -2492,104 +2086,39 @@
         showToast('已更新創作足跡紀錄！');
       } else {
         const newId = 'log_' + Date.now();
-        const newLog = {
-          id: newId,
-          date,
-          module,
-          stage,
-          hours,
-          progressDelta: delta,
-          outputMetric,
-          mood,
-          title,
-          notes,
-          imageUrl
-        };
-        appState.logs.unshift(newLog);
+        appState.logs.unshift({ id: newId, date, module, stage, hours, progressDelta: delta, outputMetric, mood, title, notes, imageUrl });
         appState.expandedLogIds.add(newId);
-
         if (delta > 0) {
           const targetMod = appState.modules.find(m => m.id === module);
-          if (targetMod) {
-            targetMod.percent = Math.min(100, targetMod.percent + delta);
-          }
+          if (targetMod) targetMod.percent = Math.min(100, targetMod.percent + delta);
         }
         showToast(`✨ 已為 ${date} 染上「${stage}」創作足跡！`);
       }
 
-      saveState();
-      closeEntryDrawer();
-      renderAll();
+      saveState(); closeEntryDrawer(); renderAll();
     }
 
-    // ==========================================
-    // 8. 匯出週報、JSON 雙向備份與還原
-    // ==========================================
     function exportWeeklyMarkdown() {
       const overall = calculateWeightedOverall();
       const totalHours = appState.logs.reduce((s, l) => s + (parseFloat(l.hours) || 0), 0);
+      const moduleLines = appState.modules.map(m => `- **${m.name}**（佔總進度權重 ${Math.round(m.weight * 100)}%）：模組完成 ${m.percent}%（貢獻整體 +${((m.percent / 100) * Math.round(m.weight * 100)).toFixed(1)}%）`).join('\n');
+      const recentLogs = [...appState.logs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8).map(l => `### [${l.date}] ${l.title}（${(appState.modules.find(m => m.id === l.module) || {}).name || ''}${l.stage ? '｜' + l.stage : ''} · ${l.hours}h）\n${l.notes}`).join('\n\n');
 
-      const moduleLines = appState.modules
-        .map(m => {
-          const wPct = Math.round(m.weight * 100);
-          const contrib = ((m.percent / 100) * wPct).toFixed(1);
-          return `- **${m.name}**（佔總進度權重 ${wPct}%）：模組完成 ${m.percent}%（貢獻整體 +${contrib}%）`;
-        })
-        .join('\n');
-
-      const recentLogs = [...appState.logs]
-        .sort((a, b) => b.date.localeCompare(a.date))
-        .slice(0, 8)
-        .map(l => {
-          const modName = (appState.modules.find(m => m.id === l.module) || {}).name || '';
-          const stageStr = l.stage ? `｜${l.stage}` : '';
-          return `### [${l.date}] ${l.title}（${modName}${stageStr} · ${l.hours}h）\n${l.notes}`;
-        })
-        .join('\n\n');
-
-      const md = `# 畢業專題《濁沙》Mixed Sand — 製作進度彙報
-- **製作人**：陳瑋涵（銳柔工作室）
-- **指導老師**：陳志隆
-- **整體加權總進度**：${overall}%（累計投入 ${totalHours} 小時 / 共 ${appState.logs.length} 筆創作紀錄）
-
-## 一、五大核心產出模組進度（依實際工作量加權）
-${moduleLines}
-
-## 二、近期重點製作與里程碑紀錄
-${recentLogs}
-`;
-      document.getElementById('weeklyMarkdownText').value = md;
+      document.getElementById('weeklyMarkdownText').value = `# 畢業專題《濁沙》Mixed Sand — 製作進度彙報\n- **製作人**：陳瑋涵（銳柔工作室）\n- **指導老師**：陳志隆\n- **整體加權總進度**：${overall}%（累計投入 ${totalHours} 小時 / 共 ${appState.logs.length} 筆創作紀錄）\n\n## 一、五大核心產出模組進度（依實際工作量加權）\n${moduleLines}\n\n## 二、近期重點製作與里程碑紀錄\n${recentLogs}\n`;
       document.getElementById('weeklyModal').classList.remove('hidden');
     }
 
-    function closeWeeklyModal() {
-      document.getElementById('weeklyModal').classList.add('hidden');
-    }
-
-    function copyWeeklyMarkdown() {
-      const textarea = document.getElementById('weeklyMarkdownText');
-      textarea.select();
-      document.execCommand('copy');
-      showToast('已複製 Markdown 週報至剪貼簿！');
-    }
+    function closeWeeklyModal() { document.getElementById('weeklyModal').classList.add('hidden'); }
+    function copyWeeklyMarkdown() { document.getElementById('weeklyMarkdownText').select(); document.execCommand('copy'); showToast('已複製 Markdown 週報至剪貼簿！'); }
 
     function exportJSON() {
-      const dataStr = JSON.stringify({
-        project: '濁沙 Mixed Sand (v7 雙模式流沙與傳圖版)',
-        version: 'v6',
-        exportedAt: new Date().toISOString(),
-        modules: appState.modules,
-        logs: appState.logs,
-        moodTags: appState.moodTags
-      }, null, 2);
+      const dataStr = JSON.stringify({ project: '濁沙 Mixed Sand (v7 雙模式流沙與傳圖版)', version: 'v7', exportedAt: new Date().toISOString(), modules: appState.modules, logs: appState.logs, moodTags: appState.moodTags }, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `濁沙畢製進度備份_${formatDateYMD(new Date())}.json`;
-      a.click();
+      a.href = url; a.download = `濁沙畢製進度備份_${formatDateYMD(new Date())}.json`; a.click();
       URL.revokeObjectURL(url);
-      showToast('📥 已下載完整 JSON 進度備份檔案（含壓縮附圖與自訂按鈕）！');
+      showToast('📥 已下載完整 JSON 進度備份檔案！');
     }
 
     function importJSON(event) {
@@ -2602,19 +2131,11 @@ ${recentLogs}
           if (Array.isArray(parsed.modules) && Array.isArray(parsed.logs)) {
             appState.modules = parsed.modules;
             appState.logs = parsed.logs;
-            if (Array.isArray(parsed.moodTags) && parsed.moodTags.length > 0) {
-              appState.moodTags = parsed.moodTags;
-            }
-            saveState();
-            initFormOptions();
-            renderAll();
-            showToast(`📤 成功還原 ${appState.logs.length} 筆《濁沙》進度資料與自訂按鈕！`);
-          } else {
-            showToast('檔案格式不符，請選擇正確的備份檔', 'error');
-          }
-        } catch (err) {
-          showToast('JSON 解析失敗，請確認檔案完整性', 'error');
-        }
+            if (Array.isArray(parsed.moodTags) && parsed.moodTags.length > 0) appState.moodTags = parsed.moodTags;
+            saveState(); initFormOptions(); renderAll();
+            showToast(`📤 成功還原 ${appState.logs.length} 筆《濁沙》進度資料！`);
+          } else { showToast('檔案格式不符，請選擇正確的備份檔', 'error'); }
+        } catch (err) { showToast('JSON 解析失敗（可能檔案不完整），請確認檔案內容', 'error'); }
       };
       reader.readAsText(file);
       event.target.value = '';
@@ -2627,118 +2148,55 @@ ${recentLogs}
       toast.className = `px-4 py-2.5 rounded-xl bg-white/95 dark:bg-slate-900/95 border ${borderColor} font-medium text-xs sm:text-sm shadow-xl backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0`;
       toast.textContent = msg;
       container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
-      });
-
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
-      }, 3000);
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => { toast.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => toast.remove(), 300); }, 3000);
     }
 
     function escapeHTML(str) {
       if (!str) return '';
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    // ==========================================
-    // 9. 強化版背景流沙粒子特效（125顆粒子＋微拖尾感＋斜向風切＋中心同心圓漩渦牽引）
-    // ==========================================
     function initSandParticles() {
       const canvas = document.getElementById('sandCanvas');
       const ctx = canvas.getContext('2d');
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
+      let width = (canvas.width = window.innerWidth), height = (canvas.height = window.innerHeight);
+      window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
 
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      // 白晝模式：高飽和琥珀金、赤陶鏽紅、深礦石灰與靈青色
       const lightColors = ['#B45309', '#C2410C', '#d95338', '#475569', '#0d9488'];
-      // 暗夜模式：純白沙、亮琥珀與赤陶光暈色
       const darkColors = ['#F3F4F6', '#FBBF24', '#EA6A50', '#d95338', '#5EEAD4'];
-
-      // 擴增至 125 顆沙粒，加大粒徑與加速斜向吹拂
       const particles = Array.from({ length: 125 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2.3 + 1.1,
-        vxBase: Math.random() * 1.15 + 0.48, // 持續斜向風吹水平分量
-        vyBase: Math.random() * 1.75 + 1.15, // 提升垂直掉落速度
-        phase: Math.random() * Math.PI * 2,
-        gustAmp: Math.random() * 1.1 + 0.4,
-        colorIndex: Math.floor(Math.random() * 5),
-        alpha: Math.random() * 0.42 + 0.42 // 高可視不透明度 (0.42 ~ 0.84)
+        x: Math.random() * width, y: Math.random() * height, r: Math.random() * 2.3 + 1.1,
+        vxBase: Math.random() * 1.15 + 0.48, vyBase: Math.random() * 1.75 + 1.15,
+        phase: Math.random() * Math.PI * 2, gustAmp: Math.random() * 1.1 + 0.4,
+        colorIndex: Math.floor(Math.random() * 5), alpha: Math.random() * 0.42 + 0.42
       }));
-
       let timeTick = 0;
 
       function animate() {
         ctx.clearRect(0, 0, width, height);
         timeTick += 0.025;
-
-        const isDark = appState.theme === 'dark';
-        const palette = isDark ? darkColors : lightColors;
-        const centerX = width * 0.5;
-        const centerY = height * 0.5;
-        const maxRadius = Math.max(width, height) * 0.55;
+        const palette = appState.theme === 'dark' ? darkColors : lightColors;
+        const centerX = width * 0.5, centerY = height * 0.5, maxRadius = Math.max(width, height) * 0.55;
 
         particles.forEach(p => {
-          // 中心同心圓漩渦切線牽引（越靠近畫面中央旋轉牽引越明顯）
-          const dx = p.x - centerX;
-          const dy = p.y - centerY;
-          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          const dx = p.x - centerX, dy = p.y - centerY, dist = Math.sqrt(dx * dx + dy * dy) || 1;
           const vortexStrength = Math.max(0, 1 - dist / maxRadius);
-          const tangentX = (-dy / dist) * vortexStrength * 1.25;
-          const tangentY = (dx / dist) * vortexStrength * 0.85;
+          const moveX = p.vxBase + Math.sin(timeTick + p.phase) * p.gustAmp + (-dy / dist) * vortexStrength * 1.25;
+          const moveY = p.vyBase + (dx / dist) * vortexStrength * 0.85;
+          p.x += moveX; p.y += moveY;
 
-          // 斜向風切力（持續右吹 ＋ 正弦陣風波浪）＋ 垂直加速下墜
-          const windWave = Math.sin(timeTick + p.phase) * p.gustAmp;
-          const moveX = p.vxBase + windWave + tangentX;
-          const moveY = p.vyBase + tangentY;
-
-          p.x += moveX;
-          p.y += moveY;
-
-          // 邊界循環重生
-          if (p.y > height + 10) {
-            p.y = -10;
-            p.x = Math.random() * width;
-          }
-          if (p.x > width + 10) {
-            p.x = -10;
-            p.y = Math.random() * height;
-          } else if (p.x < -10) {
-            p.x = width + 10;
-          }
+          if (p.y > height + 10) { p.y = -10; p.x = Math.random() * width; }
+          if (p.x > width + 10) { p.x = -10; p.y = Math.random() * height; }
+          else if (p.x < -10) { p.x = width + 10; }
 
           const color = palette[p.colorIndex];
+          ctx.beginPath(); ctx.moveTo(p.x - moveX * 2.4, p.y - moveY * 2.4); ctx.lineTo(p.x, p.y);
+          ctx.strokeStyle = color; ctx.lineWidth = p.r * 0.85; ctx.globalAlpha = p.alpha * 0.45; ctx.stroke();
 
-          // 繪製斜向流沙微拖尾感
-          ctx.beginPath();
-          ctx.moveTo(p.x - moveX * 2.4, p.y - moveY * 2.4);
-          ctx.lineTo(p.x, p.y);
-          ctx.strokeStyle = color;
-          ctx.lineWidth = p.r * 0.85;
-          ctx.globalAlpha = p.alpha * 0.45;
-          ctx.stroke();
-
-          // 繪製沙粒本體
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = color;
-          ctx.globalAlpha = p.alpha;
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = color; ctx.globalAlpha = p.alpha; ctx.fill();
         });
-
         ctx.globalAlpha = 1;
         requestAnimationFrame(animate);
       }
@@ -2747,14 +2205,8 @@ ${recentLogs}
 
     window.addEventListener('DOMContentLoaded', () => {
       const heroImg = document.getElementById('heroColoredTitleImg');
-      if (heroImg) {
-        heroImg.src = HERO_PRIMARY_IMG;
-      }
-      loadTheme();
-      initSandParticles();
-      loadState();
-      initFormOptions();
-      renderAll();
+      if (heroImg) heroImg.src = HERO_PRIMARY_IMG;
+      loadTheme(); initSandParticles(); loadState(); initFormOptions(); renderAll();
     });
   </script>
 </body>
