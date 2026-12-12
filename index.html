@@ -222,8 +222,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <!-- 品牌與標題識別 -->
       <div class="flex items-center gap-3.5">
-        <div class="w-11 h-14 rounded-xl bg-gradient-to-br from-white to-slate-100 dark:from-[#1e1d26] dark:to-[#131218] border border-slate-300 dark:border-white/15 flex items-center justify-center relative shadow-sm group p-1">
-       <img src="https://weihan5149-32.github.io/mixed-sand-tracker/標題261209.svg" alt="濁沙標準字" class="w-full h-full object-contain object-center dark:invert transition-transform duration-500 group-hover:scale-105" />
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-white to-slate-100 dark:from-[#1e1d26] dark:to-[#131218] border border-slate-300 dark:border-white/15 flex items-center justify-center relative shadow-sm group">
+          <svg class="w-6 h-6 text-slate-900 dark:text-gray-100 group-hover:rotate-180 transition-transform duration-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10" stroke-linecap="round"/>
+            <path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.21 0 4.15-1.2 5.19-2.98" stroke="#d95338" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2.2" fill="#d97706" stroke="none"/>
+          </svg>
           <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-terracotta animate-ping"></span>
           <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-terracotta"></span>
         </div>
@@ -276,72 +280,22 @@
   <!-- 主內容區 -->
   <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 pb-24">
 
-    <!-- 首頁 Hero 主視覺區：去背上色完稿版（標題1210透明.png）與雙模式自適應琉璃襯底、同心圓動態光暈 -->
-    <section class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-slate-200/90 dark:border-white/15">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        <!-- 左側：上色完稿版《濁沙》標準字展示框（雙模式自適應琉璃襯底 ＋ 同心圓動態光暈） -->
-        <div class="lg:col-span-5 flex items-center justify-center">
-          <div id="heroTitleArtBox" class="relative w-full max-w-[300px] sm:max-w-[330px] aspect-[3/4] rounded-2xl bg-gradient-to-b from-slate-900/95 via-[#14131c]/95 to-slate-950/95 dark:from-white/[0.06] dark:via-[#14131c]/90 dark:to-black/95 backdrop-blur-xl border border-slate-300/80 dark:border-white/15 shadow-2xl flex items-center justify-center p-5 overflow-hidden group">
-            <!-- 同心圓動態光暈 -->
-            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-65" viewBox="0 0 400 400" fill="none">
-              <circle cx="200" cy="200" r="115" stroke="rgba(217, 83, 56, 0.38)" stroke-width="1" stroke-dasharray="10 6" style="animation: spinSlow 45s linear infinite; transform-origin: 200px 200px;" />
-              <circle cx="200" cy="200" r="152" stroke="rgba(245, 158, 11, 0.28)" stroke-width="0.9" stroke-dasharray="4 8" style="animation: spinReverseSlow 65s linear infinite; transform-origin: 200px 200px;" />
-              <circle cx="200" cy="200" r="182" stroke="rgba(255, 255, 255, 0.14)" stroke-width="0.8" />
-            </svg>
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(217,83,56,0.28)_0%,rgba(245,158,11,0.08)_45%,transparent_75%)] pointer-events-none"></div>
-            <img id="heroColoredTitleImg" src="https://weihan5149-32.github.io/mixed-sand-tracker/%E6%A8%99%E9%A1%8C1210%E9%80%8F%E6%98%8E.png" data-fallback-src="標題1210透明.png" alt="《濁沙》Mixed Sand 上色完稿標準字" class="relative z-10 max-h-full max-w-full object-contain drop-shadow-[0_6px_24px_rgba(0,0,0,0.75)] transition-transform duration-500 group-hover:scale-[1.03]" onerror="handleHeroImgError(this)" />
-          </div>
-        </div>
-
-        <!-- 右側：作品世界觀核心標語與標準字設計演進導覽 -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 dark:bg-orange-500/15 border border-orange-300 dark:border-orange-500/30 text-xs font-bold text-orange-800 dark:text-orange-300">
-            <span>⏳ 畢業專題製作總覽 · 視覺標準字完稿</span>
-          </div>
-
-          <h2 class="font-serif text-2xl sm:text-3xl font-black tracking-wide text-slate-900 dark:text-gray-100 leading-snug">
-            「染上色彩，你與我。」
-          </h2>
-
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-gray-300 leading-relaxed">
-            本儀表板追蹤專題進度<strong class="text-slate-900 dark:text-white">漫畫正篇（3 話）</strong>、<strong class="text-slate-900 dark:text-white">世界觀設定集（30 頁）</strong>、<strong class="text-slate-900 dark:text-white">角色與沙型怪物設計</strong>、<strong class="text-slate-900 dark:text-white">劇本分鏡</strong>，<strong class="text-slate-900 dark:text-white">主視覺標準字</strong>歷經手繪草圖、向量修邊與陳志隆老師和黃懷德老師建議後，於 12/07 完成。
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-            <div class="p-3 rounded-xl theme-inner-box border">
-              <div class="text-[11px] font-bold text-terracotta">🎨 主視覺</div>
-              <div class="text-xs text-slate-700 dark:text-gray-300 mt-0.5">紅白與水紋理搭配</div>
-            </div>
-            <div class="p-3 rounded-xl theme-inner-box border">
-              <div class="text-[11px] font-bold text-amber-700 dark:text-amber-300">✒️ 字體設計</div>
-              <div class="text-xs text-slate-700 dark:text-gray-300 mt-0.5">聚焦上緊下鬆沙漏漩渦</div>
-            </div>
-            <div class="p-3 rounded-xl theme-inner-box border">
-              <div class="text-[11px] font-bold text-teal-700 dark:text-teal-300">📌 單人製作</div>
-              <div class="text-xs text-slate-700 dark:text-gray-300 mt-0.5">草圖占 10%，線稿、色稿、細化與排版占 90%</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
     <!-- 第一區：核心 KPI 數據總覽卡片 (4格) -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- 卡片 1：整體畢製加權完成度 & 流沙沙漏 -->
       <div class="glass-card rounded-2xl p-5 flex items-center justify-between relative overflow-hidden">
-        <!-- 純粹 SVG 標題低透明度背景浮水印 -->
-       <img src="https://weihan5149-32.github.io/mixed-sand-tracker/標題261209.svg" alt="" class="absolute -right-2 -bottom-4 w-28 h-44 object-contain opacity-[0.06] dark:opacity-[0.08] dark:invert pointer-events-none select-none" />
         <div class="z-10">
           <p class="text-xs font-semibold text-slate-600 dark:text-gray-400 flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-terracotta"></span> 畢製加權總進度
           </p>
           <div class="flex items-baseline gap-2 mt-1.5 flex-wrap">
             <span id="overallPercentText" class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-gray-100">12.5%</span>
-           
+            <span id="overallStatusTag" class="text-xs font-medium px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-500/15 text-orange-800 dark:text-orange-300 border border-orange-300 dark:border-orange-500/30">草圖定錨 · 邁向線稿</span>
           </div>
-         
+          <p class="text-[11px] text-slate-500 dark:text-gray-400 mt-2">草圖僅佔 10% · 後續含線稿/色稿/細化/排版反覆推敲</p>
         </div>
         <!-- 動態流沙沙漏 SVG（隨白晝／暗夜主題同步轉換玻璃框與上層純白沙色） -->
-        <div class="w-16 h-20 flex-shrink-0 flex items-center justify-center relative z-10">
+        <div class="w-16 h-20 flex-shrink-0 flex items-center justify-center relative">
           <svg viewBox="0 0 64 80" class="w-full h-full">
             <path id="hourglassBodyPath" d="M14 8 H50 L36 38 L50 72 H14 L28 38 Z" fill="#F1F5F9" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
             <line id="hourglassTopFrame" x1="10" y1="8" x2="54" y2="8" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
@@ -392,7 +346,7 @@
       <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <p class="text-xs font-semibold text-slate-600 dark:text-gray-400 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-teal-600"></span> 累計投入時數
+            <span class="w-2 h-2 rounded-full bg-teal-600"></span> 累計專題投入時數
           </p>
           <span id="totalLogsCountBadge" class="text-[11px] font-medium text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-500/15 border border-teal-200 dark:border-teal-500/30 px-2 py-0.5 rounded-md">0 筆足跡</span>
         </div>
@@ -416,9 +370,11 @@
         <div class="mt-2 flex items-baseline gap-2">
           <span id="activeDaysText" class="text-3xl font-extrabold text-terracotta">0</span>
           <span class="text-sm font-medium text-slate-700 dark:text-gray-300">個創作日</span>
-         
+          <span class="ml-auto text-xs font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 px-2 py-0.5 rounded-lg">✒️ 線稿推敲期</span>
         </div>
-       
+        <p class="text-xs text-slate-500 dark:text-gray-400 mt-2">
+          「草圖只是 10% 起點，線稿與細化才是靈魂」
+        </p>
       </div>
     </section>
 
@@ -608,23 +564,6 @@
       <!-- 月份手風琴列表容器 -->
       <div id="timelineContainer" class="space-y-3.5"></div>
     </section>
-
-    <!-- 頁尾專題落款與純粹向量 SVG 識別標誌 -->
-    <footer class="glass-card rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-200 dark:border-white/10">
-      <div class="flex items-center gap-3.5">
-        <div class="w-9 h-12 flex items-center justify-center text-slate-900 dark:text-gray-100">
-          <img src="https://weihan5149-32.github.io/mixed-sand-tracker/標題261209.svg" alt="濁沙標準字" class="w-full h-full object-contain object-center dark:invert" />
-        </div>
-        <div>
-          <p class="font-serif text-sm font-bold text-slate-900 dark:text-gray-100">《濁沙》Mixed Sand · 畢業專題製作追蹤儀表板</p>
-          <p class="text-xs text-slate-600 dark:text-gray-400">製作人：陳瑋涵（銳柔工作室） ｜ 指導老師：陳志隆 ｜ 製作時程：115.9 – 117.3</p>
-        </div>
-      </div>
-      <div class="text-[11px] text-slate-500 dark:text-gray-400 text-center sm:text-right">
-        <p>純粹向量標準字隨白晝／暗夜模式無損切換</p>
-        <p class="mt-0.5">資料永久鎖定儲存鍵值：<code class="font-mono text-slate-700 dark:text-gray-300">dakusa_tracker_store_v6</code></p>
-      </div>
-    </footer>
 
   </main>
 
@@ -835,17 +774,6 @@
     // ==========================================
     const STORAGE_STORE_KEY_V6 = 'dakusa_tracker_store_v6';
     const STORAGE_THEME_KEY = 'dakusa_tracker_theme_mode';
-
-    // 網站預設上色主視覺圖片路徑（優先使用同目錄相對路徑 標題1210透明.png，若失敗自動備援 GitHub Pages 網址）
-    const HERO_PRIMARY_IMG = '標題1210透明.png';
-    const HERO_GITHUB_IMG = 'https://weihan5149-32.github.io/mixed-sand-tracker/%E6%A8%99%E9%A1%8C1210%E9%80%8F%E6%98%8E.png';
-
-    function handleHeroImgError(imgEl) {
-      if (imgEl.dataset.triedFallback !== '1') {
-        imgEl.dataset.triedFallback = '1';
-        imgEl.src = HERO_GITHUB_IMG;
-      }
-    }
 
     // 製作工序階段定義（草圖僅佔 0~10%，其餘 90% 為線稿/色稿/細化/排版/審閱）
     const PIPELINE_STAGES = [
@@ -2746,10 +2674,6 @@ ${recentLogs}
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      const heroImg = document.getElementById('heroColoredTitleImg');
-      if (heroImg) {
-        heroImg.src = HERO_PRIMARY_IMG;
-      }
       loadTheme();
       initSandParticles();
       loadState();
