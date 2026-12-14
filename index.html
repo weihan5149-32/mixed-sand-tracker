@@ -247,6 +247,11 @@
           <span id="themeLabel">白晝純白</span>
         </button>
 
+        <button onclick="publishToGitHub()" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 border border-indigo-300 dark:border-indigo-500/30 text-xs sm:text-sm text-indigo-800 dark:text-indigo-300 font-bold flex items-center gap-1.5 shadow-2xs transition" title="一鍵把最新進度發布到 GitHub，讓所有人打開網址都能看到">
+          <span>☁️</span>
+          <span>發布公開進度</span>
+        </button>
+
         <button onclick="exportJSON()" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-300 dark:border-white/15 text-xs sm:text-sm text-slate-800 dark:text-gray-200 font-medium flex items-center gap-1.5 shadow-2xs transition" title="下載完整 JSON 備份檔，未來換電腦或改版可 100% 還原">
           <span>📥</span>
           <span class="hidden sm:inline">備份進度檔</span>
@@ -1293,7 +1298,40 @@
     // ==========================================
     // 3. 初始化與 LocalStorage 永久鎖定儲存讀寫（dakusa_tracker_store_v6）
     // ==========================================
-    function loadState() {
+    // 【GitHub 雲端同步設定：已依你的專案自動填入】
+    const GITHUB_OWNER = 'weihan5149-32';
+    const GITHUB_REPO = 'mixed-sand-tracker';
+    const GITHUB_DATA_FILE = 'progress-data.json';
+
+    async function loadState() {
+      // 1. 優先向 GitHub 公開資料庫抓取最新進度（讓任何人打開網址都能直接看到最新進度）
+      try {
+        const res = await fetch(`https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${GITHUB_DATA_FILE}?t=${Date.now()}`);
+        if (res.ok) {
+          const cloudData = await res.json();
+          if (cloudData && Array.isArray(cloudData.modules) && cloudData.modules.length > 0 && Array.isArray(cloudData.logs)) {
+            appState.modules = cloudData.modules;
+            appState.logs = cloudData.logs;
+            appState.moodTags = Array.isArray(cloudData.moodTags) && cloudData.moodTags.length > 0
+              ? cloudData.moodTags
+              : [...DEFAULT_MOOD_TAGS];
+
+            const visMod = appState.modules.find(m => m.id === 'visual');
+            if (visMod && (visMod.color === '#F3F4F6' || visMod.color.toLowerCase() === '#ffffff')) {
+              visMod.color = '#1E293B';
+            }
+
+            const latestMonth = getLatestMonthKey(appState.logs);
+            if (latestMonth) appState.expandedMonths = new Set([latestMonth]);
+            saveState();
+            return;
+          }
+        }
+      } catch (e) {
+        console.log('尚未發布雲端資料或離線中，改讀本機資料');
+      }
+
+      // 2. 若尚未發布雲端檔或離線中，則讀取本機 LocalStorage
       try {
         const rawStore = localStorage.getItem(STORAGE_STORE_KEY_V6);
         if (rawStore) {
@@ -1320,7 +1358,7 @@
         console.error('讀取 v6 儲存資料失敗:', e);
       }
 
-      // 首次初始化 v6 資料庫
+      // 3. 首次初始化 v6 資料庫
       appState.modules = JSON.parse(JSON.stringify(DEFAULT_MODULES));
       appState.logs = createFullTimelineLogs();
       appState.moodTags = [...DEFAULT_MOOD_TAGS];
@@ -2549,6 +2587,78 @@ ${recentLogs}
       showToast('已複製 Markdown 週報至剪貼簿！');
     }
 
+    // 一鍵將最新進度背景推送至 GitHub 的 progress-data.json
+    async function publishToGitHub() {
+      let token = localStorage.getItem('dakusa_github_pat');
+      if (!token) {
+        token = prompt('請貼上你的 GitHub 專用發布金鑰 (Fine-grained Token)：\n（只需輸入一次，之後會安全記在這台電腦的瀏覽器裡）');
+        if (!token || !token.trim()) return;
+        token = token.trim();
+        localStorage.setItem('dakusa_github_pat', token);
+      }
+
+      showToast('☁️ 正在將最新進度同步至 GitHub 公開資料庫...');
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_DATA_FILE}`;
+
+      try {
+        // 先取得舊檔案的 sha（若檔案已存在才需要）
+        let sha = null;
+        const getRes = await fetch(apiUrl, {
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+        });
+        if (getRes.ok) {
+          const fileInfo = await getRes.json();
+          sha = fileInfo.sha;
+        }
+
+        // 打包目前最新進度並轉為 UTF-8 Base64
+        const payloadObj = {
+          project: '濁沙 Mixed Sand',
+          updatedAt: new Date().toISOString(),
+          modules: appState.modules,
+          logs: appState.logs,
+          moodTags: appState.moodTags
+        };
+        const jsonStr = JSON.stringify(payloadObj, null, 2);
+        const bytes = new TextEncoder().encode(jsonStr);
+        let binary = '';
+        for (let i = 0; i < bytes.byteLength; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        const base64Content = btoa(binary);
+
+        const bodyData = {
+          message: `更新《濁沙》畢製進度 (${formatDateYMD(new Date())})`,
+          content: base64Content
+        };
+        if (sha) bodyData.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bodyData)
+        });
+
+        if (putRes.ok) {
+          showToast('✅ 發布成功！約 30 秒後全世界打開網址都能看到最新進度！');
+        } else {
+          const errData = await putRes.json();
+          if (putRes.status === 401 || putRes.status === 403 || putRes.status === 404) {
+            localStorage.removeItem('dakusa_github_pat');
+            showToast(`❌ 發布失敗 (${putRes.status})：金鑰無效、權限不足或找不到儲存庫，已清除舊金鑰請重試。`, 'error');
+          } else {
+            showToast(`❌ 發布失敗：${errData.message || putRes.status}`, 'error');
+          }
+        }
+      } catch (err) {
+        showToast('❌ 網路連線異常，請稍後再試。', 'error');
+      }
+    }
+
     function exportJSON() {
       const dataStr = JSON.stringify({
         project: '濁沙 Mixed Sand (v7 雙模式流沙與傳圖版)',
@@ -2721,10 +2831,10 @@ ${recentLogs}
       animate();
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       loadTheme();
       initSandParticles();
-      loadState();
+      await loadState();
       initFormOptions();
       renderAll();
     });
