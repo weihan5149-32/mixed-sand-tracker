@@ -1,6 +1,6 @@
 {
   "project": "濁沙 Mixed Sand",
-  "updatedAt": "2026-12-14T13:51:17.457Z",
+  "updatedAt": "2026-12-16T05:08:10.416Z",
   "modules": [
     {
       "id": "comic",
@@ -24,7 +24,7 @@
       "id": "character",
       "name": "角色與雙重沙型怪物設計",
       "targetText": "草圖階段完成 (10%) → 後續尚有正三視圖線稿、色稿配色、材質細化與老師審閱修改",
-      "percent": 14,
+      "percent": 16,
       "currentStage": "線稿描線",
       "color": "#0d9488",
       "weight": 0.15
@@ -49,6 +49,19 @@
     }
   ],
   "logs": [
+    {
+      "id": "log_1797397685842",
+      "date": "2026-12-15",
+      "module": "character",
+      "stage": "草圖階段",
+      "hours": 3,
+      "progressDelta": 2,
+      "outputMetric": "",
+      "mood": "🖋️ 線稿推進",
+      "title": "瑞綏安三視圖草圖",
+      "notes": "",
+      "imageUrl": ""
+    },
     {
       "id": "log_1797255921695",
       "date": "2026-12-14",
