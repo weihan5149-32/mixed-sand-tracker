@@ -1,6 +1,6 @@
 {
   "project": "濁沙 Mixed Sand",
-  "updatedAt": "2026-12-16T05:08:10.416Z",
+  "updatedAt": "2026-12-16T14:22:45.914Z",
   "modules": [
     {
       "id": "comic",
@@ -33,7 +33,7 @@
       "id": "script",
       "name": "劇本與分鏡腳本",
       "targetText": "三話主線大綱與序章分鏡完成 (25%) → 隨指導老師討論反覆推敲台詞與節奏",
-      "percent": 25,
+      "percent": 27,
       "currentStage": "老師審閱/推敲",
       "color": "#7c3aed",
       "weight": 0.1
@@ -42,13 +42,39 @@
       "id": "visual",
       "name": "視覺與標準字設計",
       "targetText": "《濁沙》主視覺標準字歷經草圖→向量→漩渦減法→12/07 斑駁完稿 (佔總進度上限 5%)",
-      "percent": 49,
+      "percent": 51,
       "currentStage": "最終完稿",
       "color": "#1E293B",
       "weight": 0.05
     }
   ],
   "logs": [
+    {
+      "id": "log_1797430913898",
+      "date": "2026-12-16",
+      "module": "script",
+      "stage": "草圖階段",
+      "hours": 2.5,
+      "progressDelta": 2,
+      "outputMetric": "",
+      "mood": "🖋️ 線稿推進",
+      "title": "故事開頭大綱(字：690+)",
+      "notes": "",
+      "imageUrl": ""
+    },
+    {
+      "id": "log_1797424238633",
+      "date": "2026-12-16",
+      "module": "visual",
+      "stage": "排版/整合",
+      "hours": 3,
+      "progressDelta": 2,
+      "outputMetric": "",
+      "mood": "🖋️ 線稿推進",
+      "title": "完成個人檔案設置",
+      "notes": "Threads/IG：@jolene.reality",
+      "imageUrl": ""
+    },
     {
       "id": "log_1797397685842",
       "date": "2026-12-15",
