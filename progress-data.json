@@ -1,12 +1,12 @@
 {
   "project": "濁沙 Mixed Sand",
-  "updatedAt": "2026-12-17T14:46:09.198Z",
+  "updatedAt": "2026-12-17T14:47:23.397Z",
   "modules": [
     {
       "id": "comic",
       "name": "漫畫正篇（目標 3 話）",
       "targetText": "核心大宗：分鏡草圖起步(5%) → 後續需完成線稿、黑白網點/色稿、細化與跨頁排版",
-      "percent": 9,
+      "percent": 11,
       "currentStage": "草圖階段",
       "color": "#d95338",
       "weight": 0.5
@@ -49,6 +49,19 @@
     }
   ],
   "logs": [
+    {
+      "id": "log_1797518813229",
+      "date": "2026-12-16",
+      "module": "comic",
+      "stage": "草圖階段",
+      "hours": 3,
+      "progressDelta": 2,
+      "outputMetric": "",
+      "mood": "📐 草圖定錨",
+      "title": "瑞綏安正面草圖",
+      "notes": "",
+      "imageUrl": ""
+    },
     {
       "id": "log_1797518765542",
       "date": "2026-12-17",
